@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMB Übersicht</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        nav {
+            background-color: #e3f2fd;
+            border-bottom: 1px solid #bbdefb;
+            padding: 0.45rem 1rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1565c0;
+            font-size: 0.9rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            transition: background-color 0.15s ease;
+        }
+
+        nav a:hover {
+            background-color: #bbdefb;
+        }
+
+        nav a.active {
+            background-color: #90caf9;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="imb.html" target="content-frame" class="active">IMB</a>
+        <a href="DTZ.html" target="content-frame">DTZ</a>
+        <a href="modalverben.html" target="content-frame">Modalverben</a>
+    </nav>
+
+    <iframe name="content-frame" src="imb.html" title="Inhalt"></iframe>
+
+    <script>
+        // Aktiven Navigationslink hervorheben
+        const links = document.querySelectorAll('nav a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

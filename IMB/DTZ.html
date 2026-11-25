@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Ablauf der DTZ-Prüfung – Schritt-für-Schritt-Leitfaden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared tokens */
+      --positive: #00703c;
+      --positive-container: #e6f2ec;
+      --warning: #a34705;
+      --warning-container: #fdf2e9;
+      --error-container: #fbeae7;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 60ch;
+      margin-bottom: var(--space-lg);
+    }
+    .muted-hint {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Treatment 1: Top index bar & square step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Status tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Treatment 2: Inset rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset--plain {
+      background: var(--background);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--background);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+    }
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+      background: var(--surface-container-low);
+    }
+    .inset__title {
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Treatment 3: Grounded action buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .button:hover {
+      background: var(--tertiary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--secondary[aria-pressed="true"],
+    .button--secondary.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+      font-weight: 700;
+    }
+
+    /* Treatment 4: Yellow focus */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible,
+    .nav-jump:focus-visible,
+    .check-label:focus-within {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Main two-column layout (two-thirds / one-third) */
+    .handbook-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .side-column {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Key figures row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-tile__label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .figure-tile__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-tile__desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    /* Side navigation */
+    .side-block__heading {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+    }
+    .phase-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .phase-nav li {
+      margin: 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .nav-jump {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--tertiary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .nav-jump:hover {
+      background: var(--surface-container-low);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+    .nav-jump__num {
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Role filter controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .role-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .role-btn {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    /* Role visibility rules */
+    .role-note {
+      transition: opacity var(--dur-short) var(--ease-in-out);
+    }
+    body[data-role-focus="participant"] .role-note[data-role="staff"] {
+      display: none;
+    }
+    body[data-role-focus="staff"] .role-note[data-role="participant"] {
+      display: none;
+    }
+
+    /* Step sections */
+    .step-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .step-heading-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-timing {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Form controls & Planner */
+    .planner-box {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group--error {
+      border-left: var(--inset-rule-error);
+      padding-left: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+    .field-error {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--error);
+      background: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .input-control,
+    .select-control {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    /* Tables (Handbook: hairline under rows, bold header, tabular figures) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .handbook-table thead th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+    .handbook-table tbody td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: top;
+    }
+    .handbook-table th.num,
+    .handbook-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-right: 0;
+    }
+
+    /* Summary lists */
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .summary-list__row {
+      display: grid;
+      grid-template-columns: minmax(140px, 35%) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-list__key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .summary-list__val {
+      color: var(--on-surface);
+    }
+
+    /* Checklists */
+    .checklist-container {
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .checklist-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-width: none;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .checklist-item {
+      border-bottom: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-label:hover {
+      background: var(--surface-container-low);
+    }
+    .check-input {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .check-title {
+      font-weight: 600;
+    }
+    .check-input:checked + .check-text .check-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .check-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Desk inspection grid (Step 2) */
+    .desk-wrapper {
+      container-type: inline-size;
+    }
+    .desk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .desk-item-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .desk-item-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .desk-item-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-left: 6px solid var(--primary);
+    }
+    .desk-item-btn__name {
+      font-weight: 700;
+    }
+
+    /* Proportional Time Bar (Data Visualization) */
+    .chart-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .chart-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+    }
+    .bar-track {
+      display: flex;
+      width: 100%;
+      min-height: 24px;
+      border-bottom: 2px solid var(--on-surface);
+      gap: 2px;
+      margin-bottom: var(--space-xs);
+    }
+    .bar-strip {
+      height: 20px;
+      border-radius: var(--rounded);
+    }
+    .bar-seg {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-align: left;
+      border: 2px solid var(--outline-variant);
+      border-top-width: 6px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      flex: 1 1 0;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .bar-seg:hover {
+      background: var(--surface-container-low);
+    }
+    .bar-seg--1 { border-top-color: var(--data-1); }
+    .bar-seg--2 { border-top-color: var(--data-2); }
+    .bar-seg--3 { border-top-color: var(--data-3); }
+    .bar-seg--4 { border-top-color: var(--data-4); }
+    .bar-strip--1 { background: var(--data-1); }
+    .bar-strip--2 { background: var(--data-2); }
+    .bar-strip--3 { background: var(--data-3); }
+    .bar-strip--4 { background: var(--data-4); }
+    .bar-seg[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      border-top-width: 6px;
+    }
+    .bar-seg--1[aria-pressed="true"] { border-top-color: var(--data-1); }
+    .bar-seg--2[aria-pressed="true"] { border-top-color: var(--data-2); }
+    .bar-seg--3[aria-pressed="true"] { border-top-color: var(--data-3); }
+    .bar-seg--4[aria-pressed="true"] { border-top-color: var(--data-4); }
+    .bar-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .bar-seg:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Module / Oral detail panels */
+    .detail-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sample-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sample-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Details / Scenario disclosures */
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .scenario-item {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .scenario-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-xs);
+      min-height: 44px;
+      font-weight: 700;
+      color: var(--tertiary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .scenario-item summary::-webkit-details-marker { display: none; }
+    .scenario-item summary::after {
+      content: '+';
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .scenario-item[open] summary::after {
+      content: '–';
+    }
+    .scenario-item summary:hover {
+      background: var(--surface-container-low);
+      text-decoration: underline;
+    }
+    .scenario-body {
+      padding: 0 var(--space-xs) var(--space-md) var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+      margin-left: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 460px) {
+      .summary-list__row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .handbook-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+      .side-column {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .summary-list__row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-role-focus="all">
+  <div class="page-grid">
+    <header>
+      <div class="index-header">
+        <span>Schritt-für-Schritt-Leitfaden · Deutsch-Test für Zuwanderer (DTZ)</span>
+        <span>Niveaustufen A2–B1 · IntTestV</span>
+      </div>
+
+      <h1>Der vollständige Ablauf der DTZ-Prüfung</h1>
+
+      <p class="lede">
+        Der Deutsch-Test für Zuwanderer (DTZ) prüft sprachliche Handlungsfähigkeit auf den Niveaustufen A2 und B1.
+        Er besteht aus einer 100-minütigen schriftlichen Prüfung ohne Pausen und einer mündlichen Paarprüfung am selben Tag.
+        Dieser Leitfaden führt Schritt für Schritt durch Anmeldung, Einlass, alle Prüfungsteile und die Nachbereitung.
+      </p>
+
+      <div class="figures-grid" aria-label="Kennzahlen der DTZ-Prüfung">
+        <div class="figure-tile">
+          <span class="figure-tile__label">Schriftliche Prüfung</span>
+          <span class="figure-tile__value">100 Min.</span>
+          <span class="figure-tile__desc">Hören, Lesen und Schreiben am Stück ohne Pause</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">Aufgabenumfang</span>
+          <span class="figure-tile__value">45 Items + 1</span>
+          <span class="figure-tile__desc">20 Hör-Items, 25 Lese-Items und 1 Schreibaufgabe</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">Mündliche Prüfung</span>
+          <span class="figure-tile__value">ca. 16 Min.</span>
+          <span class="figure-tile__desc">Paarprüfung in 3 Teilen, danach ca. 4 Min. Bewertung</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">Ausweispflicht</span>
+          <span class="figure-tile__value">2× Kontrolle</span>
+          <span class="figure-tile__desc">Vor dem schriftlichen und vor dem mündlichen Teil</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="handbook-layout">
+      <main class="main-column">
+
+        <!-- Interactive Day Schedule Calculator -->
+        <section class="step-section" id="zeitplan-rechner" aria-labelledby="heading-zeitplan">
+          <div class="step-heading-row">
+            <div class="step-heading-meta">
+              <span class="step-timing">Interaktive Tagesplanung</span>
+              <h2 id="heading-zeitplan">Prüfungstag-Zeitplan berechnen</h2>
+            </div>
+          </div>
+          <p>
+            DTZ-Prüfungen finden im 14-täglichen Rhythmus freitags und samstags statt. Die schriftliche Prüfung beginnt
+            entweder im Vormittagsfenster (bis 11:00 Uhr) oder im Nachmittagsfenster (11:30–14:00 Uhr). Ein zeitversetzter
+            Start innerhalb eines Zeitfensters ist aus Gründen der Testsicherheit nicht erlaubt.
+          </p>
+
+          <div class="planner-box">
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="plan-window">Zeitfenster</label>
+                <span class="field-hint">Zulässiges Startfenster</span>
+                <select class="select-control" id="plan-window" onchange="onWindowChange()">
+                  <option value="morning">Vormittag (Start bis 11:00 Uhr)</option>
+                  <option value="afternoon">Nachmittag (11:30–14:00 Uhr)</option>
+                </select>
+              </div>
+
+              <div class="field-group" id="group-start-time">
+                <label class="field-label" for="plan-start">Beginn der Erläuterungen</label>
+                <span class="field-hint">Markiert den offiziellen Prüfungsbeginn</span>
+                <input class="input-control tabular" type="time" id="plan-start" value="09:00" oninput="onScheduleInput()">
+                <span class="field-error" id="error-start-time" hidden></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="plan-candidates">Teilnehmende (1–52)</label>
+                <span class="field-hint">Bestimmt Aufsichtszahl und Paar-Slots</span>
+                <input class="input-control tabular" type="number" id="plan-candidates" min="1" max="52" value="16" oninput="onScheduleInput()">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="plan-buffer">Puffer pro Wechsel (Min.)</label>
+                <span class="field-hint">Ansagen &amp; Einsammeln zwischen Teilen</span>
+                <select class="select-control tabular" id="plan-buffer" onchange="onScheduleInput()">
+                  <option value="5">5 Minuten</option>
+                  <option value="8" selected>8 Minuten</option>
+                  <option value="10">10 Minuten</option>
+                </select>
+              </div>
+            </div>
+
+            <dl class="summary-list" id="planner-kpis">
+              <div class="summary-list__row">
+                <dt class="summary-list__key">Geschätztes Prüfungsende</dt>
+                <dd class="summary-list__val tabular" id="kpi-end-time">–</dd>
+              </div>
+              <div class="summary-list__row">
+                <dt class="summary-list__key">Erforderliches Personal</dt>
+                <dd class="summary-list__val" id="kpi-staff">–</dd>
+              </div>
+              <div class="summary-list__row">
+                <dt class="summary-list__key">Mündliche Durchgänge</dt>
+                <dd class="summary-list__val" id="kpi-oral-slots">–</dd>
+              </div>
+            </dl>
+
+            <div class="table-wrap">
+              <table class="handbook-table" aria-label="Berechneter Ablauf des Prüfungstags">
+                <thead>
+                  <tr>
+                    <th>Phase</th>
+                    <th>Tätigkeit</th>
+                    <th class="num">Dauer</th>
+                    <th class="num">Uhrzeit</th>
+                  </tr>
+                </thead>
+                <tbody id="planner-table-body">
+                  <tr><td colspan="4">Zeitplan wird berechnet…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 1 -->
+        <section class="step-section" id="schritt-1" aria-labelledby="heading-step-1">
+          <div class="step-heading-row">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div class="step-heading-meta">
+              <span class="step-timing">Vor dem Prüfungstag</span>
+              <h2 id="heading-step-1">Anmeldung, Personalplanung und Technik-Check</h2>
+            </div>
+          </div>
+
+          <p>
+            Die Vorbereitung entscheidet über einen reibungslosen Ablauf am Prüfungstag. Teilnehmende müssen sich
+            persönlich vor Ort bei einer nach § 20a Integrationskursverordnung (IntV) zugelassenen Prüfstelle anmelden.
+          </p>
+
+          <div class="inset role-note" data-role="participant">
+            <p class="inset__title">Wichtig für Teilnehmende: Konto direkt bei der Anmeldung anlegen</p>
+            <p>
+              Ein Benutzerkonto für das DTZ-Teilnehmenden-Portal lässt sich ausschließlich bei der persönlichen Anmeldung
+              mit E-Mail-Adresse, Benutzernamen und Passwort anlegen. Eine spätere Registrierung ist nicht möglich. Ohne
+              Konto stellt die Prüfstelle das Zertifikat oder den Ergebnisbogen direkt bereit.
+            </p>
+          </div>
+
+          <div class="role-note" data-role="staff">
+            <h3>Organisation durch Prüfungsverantwortliche</h3>
+            <ul>
+              <li>
+                <strong>Datenabgleich in InGe:</strong> Bei der persönlichen Anmeldung werden die amtlichen
+                Teilnahmevoraussetzungen sowie alle Personendaten anhand eines gültigen amtlichen Lichtbildausweises mit
+                InGe abgeglichen.
+              </li>
+              <li>
+                <strong>Prüfstellenportal &amp; Versand:</strong> Termine aktiv im Portal freischalten und eine personalisierte
+                E-Mail-Adresse (keine Sammelpostfächer wie info@) für die DHL-Sendungsverfolgung hinterlegen. Prüfungsunterlagen
+                treffen in der Regel am Montag vor dem Prüfungswochenende ein (ggf. in mehreren Paketen). Nur vorab benannte
+                Personen dürfen Pakete annehmen.
+              </li>
+              <li>
+                <strong>Personal &amp; Lizenzen:</strong> Pro Raum (1–26 Teilnehmende) sind mindestens zwei Aufsichtspersonen
+                einzusetzen – davon mindestens eine trägerunabhängig gemäß § 7 Abs. 2 IntTestV – zuzüglich einer Aufsicht
+                im Flur. Ab 27 Teilnehmenden sind zwei weitere Prüfende erforderlich, ab 53 eine weitere Kommission.
+              </li>
+              <li>
+                <strong>Prüfenden-Voraussetzungen:</strong> Alle Prüfenden benötigen eine gültige DTZ-Prüfendenlizenz, die
+                Originalzulassung als Lehrkraft nach § 15 IntV sowie eine Registrierung im g.a.s.t.-Portal. Sie dürfen die
+                geprüften Personen in den letzten sechs Monaten vor dem Test nicht unterrichtet haben.
+              </li>
+              <li>
+                <strong>Audio-Portal &amp; Safe Exam Browser (SEB):</strong> Für den Prüfungsteil Hören wird das
+                DTZ-Audio-Portal über die Datei <code>DTZ-Audioportal.seb</code> im Safe Exam Browser gestartet. Die
+                Audiodatei steht frühestens 24 Stunden vor der Prüfung zum Download bereit und wird beim Schließen des
+                SEB automatisch gelöscht. Ein rechtzeitiger Technik-Check vorab wird dringend empfohlen.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Checklist persisted via notebookAppApi -->
+          <div class="checklist-container" aria-labelledby="checklist-heading">
+            <div class="checklist-header">
+              <div>
+                <h3 id="checklist-heading">Vorbereitungs-Checkliste abhaken</h3>
+                <p class="muted-hint" id="checklist-progress-label">0 von 10 Punkten erledigt (wird automatisch gespeichert)</p>
+              </div>
+              <button type="button" class="button button--secondary" id="reset-checklist-btn" onclick="handleChecklistReset(this)">
+                Checkliste zurücksetzen
+              </button>
+            </div>
+
+            <div class="control-row" role="group" aria-label="Checklisten-Ansicht wählen">
+              <button type="button" class="button button--secondary is-active" id="cl-tab-all" aria-pressed="true" onclick="setChecklistFilter('all')">
+                Alle Punkte (10)
+              </button>
+              <button type="button" class="button button--secondary" id="cl-tab-participant" aria-pressed="false" onclick="setChecklistFilter('participant')">
+                Für Teilnehmende (4)
+              </button>
+              <button type="button" class="button button--secondary" id="cl-tab-staff" aria-pressed="false" onclick="setChecklistFilter('staff')">
+                Für Prüfungsleitung (6)
+              </button>
+            </div>
+
+            <ul class="checklist-items" id="prep-checklist"></ul>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-section" id="schritt-2" aria-labelledby="heading-step-2">
+          <div class="step-heading-row">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div class="step-heading-meta">
+              <span class="step-timing">Vor Betreten des Prüfungsraums</span>
+              <h2 id="heading-step-2">Identitätskontrolle, Tischordnung und offizieller Beginn</h2>
+            </div>
+          </div>
+
+          <p>
+            Vor dem Betreten des Prüfungsraums stellen Prüfungsverantwortliche oder Aufsichtspersonen die Identität jeder
+            teilnehmenden Person zweifelsfrei fest (§ 6 IntTestV). Dies geschieht anhand des gültigen amtlichen
+            Lichtbildausweises und der aus dem Prüfstellenportal gedruckten Teilnehmendenliste.
+          </p>
+
+          <div class="inset inset--error">
+            <p class="inset__title">Ausschlusskriterien beim Einlass</p>
+            <p>
+              Fällt die Identifikation aufgrund des Fotos schwer, ist ein zweiter gültiger amtlicher Lichtbildausweis
+              vorzulegen. Wer seine Identität nicht zweifelsfrei nachweisen kann, darf nicht teilnehmen. Ebenso gilt:
+              Sobald die Aufsicht mit der Erläuterung des Prüfungsablaufs beginnt, ist dies der offizielle Beginn der
+              Prüfung – später eintreffende Personen werden nicht mehr zugelassen.
+            </p>
+          </div>
+
+          <div class="role-note" data-role="staff">
+            <p>
+              <strong>Vorgehen bei Verdacht auf Identitätstäuschung:</strong> Besteht der Verdacht auf vorsätzliche Täuschung
+              (z. B. Stellvertreter oder gefälschte Dokumente), muss die Polizei hinzugezogen und ggf. Strafanzeige gestellt
+              werden. Um ein Weggehen der Person zu verhindern, kann die Prüfung wie geplant begonnen und die Polizei
+              parallel aus einem Nebenraum informiert werden.
+            </p>
+            <p>
+              <strong>Erforderliche Unterlagen im Prüfungsraum:</strong> Durchführungsprotokoll, Checklisten, Sitzplan,
+              Teilnehmendenliste, Aufgabenhefte und Antwortbögen, Ersatz-Kugelschreiber, ggf. Telefon sowie blaue
+              Sicherheitsumschläge für den Rückversand.
+            </p>
+          </div>
+
+          <!-- Interactive Desk Rule Inspector -->
+          <div class="desk-wrapper">
+            <h3>Tisch-Check: Was ist auf dem Prüfungsplatz erlaubt?</h3>
+            <p class="muted-hint">
+              Wählen Sie einen Gegenstand aus, um die verbindliche Regel für den Prüfungsraum zu prüfen.
+            </p>
+            <div class="desk-grid" id="desk-grid"></div>
+            <div class="inset" id="desk-detail" aria-live="polite">
+              <p class="inset__title" id="desk-detail-title">Gegenstand auswählen</p>
+              <p id="desk-detail-body">
+                Klicken Sie auf einen der acht Gegenstände oben, um zu sehen, ob er während der schriftlichen Prüfung auf
+                dem Tisch liegen darf.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-section" id="schritt-3" aria-labelledby="heading-step-3">
+          <div class="step-heading-row">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div class="step-heading-meta">
+              <span class="step-timing">100 Minuten ohne Pause</span>
+              <h2 id="heading-step-3">Die schriftliche Prüfung: Hören, Lesen und Schreiben</h2>
+            </div>
+          </div>
+
+          <p>
+            Unmittelbar nach den Erläuterungen – einschließlich der Belehrung über Täuschungsversuche nach § 8 IntTestV
+            (sofortiger oder nachträglicher Ausschluss sowie Aberkennung des Zertifikats) – beginnt die schriftliche
+            Prüfung. Während der gesamten 100 Minuten gibt es keine Pausen.
+          </p>
+
+          <div class="inset">
+            <p class="inset__title">Personalisierte Bögen und strikte Teil-Trennung</p>
+            <ul>
+              <li>
+                <strong>Datenprüfung per Unterschrift:</strong> Die Antwortbögen sind bereits personalisiert. Teilnehmende
+                gleichen die Angaben mit ihrem Ausweis (der einsehbar am Tisch liegt) ab und bestätigen die Richtigkeit mit
+                ihrer Unterschrift. Abweichungen werden sofort der Aufsicht gemeldet.
+              </li>
+              <li>
+                <strong>Getrennte Bögen:</strong> Hören und Lesen teilen sich einen gemeinsamen Antwortbogen. Der Schreibbogen
+                ist getrennt und wird erst zu Beginn des Prüfungsteils Schreiben ausgeteilt.
+              </li>
+              <li>
+                <strong>Kein Vor- oder Zurückblättern:</strong> Jeder Prüfungsteil darf ausschließlich innerhalb seiner
+                eigenen Bearbeitungszeit bearbeitet werden. Sowohl das Weiterblättern vor dem Start als auch das
+                Zurückblättern zu bereits abgeschlossenen Teilen ist untersagt.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Proportional Bar & Module Explorer -->
+          <div class="chart-block">
+            <span class="chart-title">Zeitaufteilung der schriftlichen Prüfung (100 Minuten gesamt)</span>
+            <span class="muted-hint">Klicken Sie auf ein Modul, um Aufgabentypen, Ablaufregeln und ein Aufgabenbeispiel anzuzeigen.</span>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-strip bar-strip--1" style="width: 25%;"></div>
+              <div class="bar-strip bar-strip--2" style="width: 45%;"></div>
+              <div class="bar-strip bar-strip--3" style="width: 30%;"></div>
+            </div>
+            <div class="bar-buttons-grid" role="group" aria-label="Module der schriftlichen Prüfung">
+              <button type="button" class="bar-seg bar-seg--1" id="mod-btn-hoeren" aria-pressed="true" onclick="selectWrittenModule('hoeren')">
+                <span>1. Hören</span>
+                <span class="tabular muted-hint" style="font-weight: 600;">ca. 25 Min. (25 %)</span>
+              </button>
+              <button type="button" class="bar-seg bar-seg--2" id="mod-btn-lesen" aria-pressed="false" onclick="selectWrittenModule('lesen')">
+                <span>2. Lesen</span>
+                <span class="tabular muted-hint" style="font-weight: 600;">45 Min. (45 %)</span>
+              </button>
+              <button type="button" class="bar-seg bar-seg--3" id="mod-btn-schreiben" aria-pressed="false" onclick="selectWrittenModule('schreiben')">
+                <span>3. Schreiben</span>
+                <span class="tabular muted-hint" style="font-weight: 600;">30 Min. (30 %)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-panel" id="written-module-panel" aria-live="polite"></div>
+
+          <!-- Interactive Edge-Case Scenarios -->
+          <div>
+            <h3>Ausnahmefälle während der schriftlichen Prüfung</h3>
+            <p class="muted-hint">Häufige Fragen zum Prüfungsablauf und die verbindlichen Regeln nach IntTestV.</p>
+            <div class="scenario-list">
+              <details class="scenario-item">
+                <summary>Darf jemand den Prüfungsraum während der schriftlichen Prüfung kurz verlassen?</summary>
+                <div class="scenario-body">
+                  <p>
+                    Nur im Ausnahmefall und immer nur einzeln (begleitet bzw. überwacht durch die Fluraufsicht). Die
+                    verpasste Prüfungszeit kann nicht nachgeholt werden.
+                  </p>
+                </div>
+              </details>
+              <details class="scenario-item">
+                <summary>Was passiert, wenn jemand früher mit einem Prüfungsteil fertig ist?</summary>
+                <div class="scenario-body">
+                  <p>
+                    Ein Weiterblättern zum nächsten Teil oder ein Zurückblättern zu einem bereits abgeschlossenen Teil ist
+                    verboten. Am Ende der schriftlichen Prüfung müssen alle Teilnehmenden auf ihren Plätzen sitzen bleiben,
+                    bis sämtliche Aufgabenhefte, Antwort- und Schreibbögen vollständig eingesammelt wurden.
+                  </p>
+                </div>
+              </details>
+              <details class="scenario-item">
+                <summary>Wie wird bei Erkrankung während der Prüfung vorgegangen?</summary>
+                <div class="scenario-body">
+                  <p>
+                    Erkrankt eine teilnehmende Person während der Prüfung, wird der Abbruch mit genauer Uhrzeit und den
+                    Umständen im Durchführungsprotokoll vermerkt, damit g.a.s.t. den Vorgang ohne Rückfragen bearbeiten kann.
+                  </p>
+                </div>
+              </details>
+              <details class="scenario-item">
+                <summary>Was gilt beim Schreiben am Ende der 30 Minuten?</summary>
+                <div class="scenario-body">
+                  <p>
+                    Zu Beginn des Schreibens wird das Bearbeitungsende an der Tafel notiert. Fünf Minuten vor Ablauf sagt die
+                    Aufsicht die verbleibende Zeit an und erinnert daran, die gewählte Aufgabe (A oder B) auf dem Schreibbogen
+                    anzukreuzen. Beim Einsammeln prüft die Aufsicht sofort Vollständigkeit und A/B-Markierung.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-section" id="schritt-4" aria-labelledby="heading-step-4">
+          <div class="step-heading-row">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <div class="step-heading-meta">
+              <span class="step-timing">Am gleichen Tag nach der schriftlichen Prüfung</span>
+              <h2 id="heading-step-4">Die mündliche Prüfung: Paarprüfung in drei Teilen</h2>
+            </div>
+          </div>
+
+          <p>
+            Die mündliche Prüfung findet verpflichtend am selben Tag nach der schriftlichen Prüfung statt. Vor dem Betreten
+            des Prüfungsraums erfolgt eine erneute Identitätskontrolle anhand des Lichtbildausweises. Zwei lizenzierte
+            Prüfende bilden die Prüfungskommission: Eine Person übernimmt die Rolle der Gesprächspartnerin bzw. des
+            Gesprächspartners, die andere bewertet (ein Rollentausch nach jedem Durchgang ist möglich).
+          </p>
+
+          <div class="inset inset--plain">
+            <p class="inset__title">Paareinteilung und Ausnahmen</p>
+            <p>
+              Die Einteilung der Paare sollte möglichst schon vor dem Prüfungstag per Zufall erfolgen. Personen, die
+              miteinander verwandt oder befreundet sind, dürfen nicht gemeinsam geprüft werden. Bei ungerader
+              Teilnehmendenzahl oder bei genehmigtem Nachteilsausgleich wird eine Einzelprüfung durchgeführt; bei langen
+              Wartezeiten sind abgestimmte Gruppenaufteilungen möglich.
+            </p>
+          </div>
+
+          <!-- Interactive Oral Exam Simulator -->
+          <div class="control-row" role="group" aria-label="Prüfungsform wählen">
+            <button type="button" class="button button--secondary is-active" id="oral-mode-pair" aria-pressed="true" onclick="setOralMode('pair')">
+              Paarprüfung (Standard · ca. 16 Min. + 4 Min.)
+            </button>
+            <button type="button" class="button button--secondary" id="oral-mode-single" aria-pressed="false" onclick="setOralMode('single')">
+              Einzelprüfung (Ausnahme · ca. 11 Min. + 4 Min.)
+            </button>
+          </div>
+
+          <div class="chart-block">
+            <span class="chart-title" id="oral-chart-title">Ablauf der Paarprüfung (ca. 20 Minuten je Durchgang)</span>
+            <div class="bar-track" id="oral-bar-strip" aria-hidden="true"></div>
+            <div class="bar-buttons-grid" id="oral-bar-track" role="group" aria-label="Phasen der mündlichen Prüfung"></div>
+          </div>
+
+          <div class="detail-panel" id="oral-phase-panel" aria-live="polite"></div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="step-section" id="schritt-5" aria-labelledby="heading-step-5">
+          <div class="step-heading-row">
+            <span class="step-badge" aria-hidden="true">5</span>
+            <div class="step-heading-meta">
+              <span class="step-timing">Nach Abschluss der Prüfungen</span>
+              <h2 id="heading-step-5">Protokollierung, Versiegelung und Rückversand</h2>
+            </div>
+          </div>
+
+          <p>
+            Unmittelbar nach dem Ende der schriftlichen und der mündlichen Prüfung sichern Aufsichten und Prüfungsverantwortliche
+            sämtliche Unterlagen für die zentrale Auswertung bei g.a.s.t.
+          </p>
+
+          <dl class="summary-list">
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Durchführungsprotokolle (§ 7 Abs. 4 IntTestV)</dt>
+              <dd class="summary-list__val">
+                Für Schriftlich und Mündlich getrennt während der Prüfung mit genauen Zeitangaben führen, alle
+                Besonderheiten detailliert festhalten und unterschreiben, um Rückfragen und Verzögerungen bei der
+                Zertifikatsausstellung zu vermeiden.
+              </dd>
+            </div>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Beschriftete Antwort- und Schreibbögen</dt>
+              <dd class="summary-list__val">
+                Werden von den Aufsichten in den blauen Sicherheitsumschlägen verpackt, ordnungsgemäß beschriftet,
+                versiegelt und unterschrieben zurückgesendet.
+              </dd>
+            </div>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Unbenutzte Bögen (Nicht-Erschienene)</dt>
+              <dd class="summary-list__val">
+                Leere Antwort- und Schreibbögen von angemeldeten Personen, die nicht zur Prüfung erschienen sind, werden
+                separat beigelegt.
+              </dd>
+            </div>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Bewertungsbögen Mündlich</dt>
+              <dd class="summary-list__val">
+                Die während der 4-minütigen Beratungsphase finalisierten Bewertungen werden auf die Scanbögen übertragen und
+                mit den Unterlagen gesichert versendet.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- STEP 6 -->
+        <section class="step-section" id="schritt-6" aria-labelledby="heading-step-6">
+          <div class="step-heading-row">
+            <span class="step-badge" aria-hidden="true">6</span>
+            <div class="step-heading-meta">
+              <span class="step-timing">Auswertung &amp; Abschluss</span>
+              <h2 id="heading-step-6">Prüfungsausschuss, Ergebnisse und Abrechnung</h2>
+            </div>
+          </div>
+
+          <p>
+            Nach Eingang der versiegelten Unterlagen erfolgt die Auswertung. Bei Regelverstößen oder dokumentierten
+            Auffälligkeiten greift ein mehrstufiges Prüfverfahren durch den Prüfungsausschuss.
+          </p>
+
+          <div class="table-wrap">
+            <table class="handbook-table" aria-label="Verfahren bei Täuschung oder Auffälligkeiten">
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Zuständigkeit</th>
+                  <th>Maßnahme</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tabular"><strong>1</strong></td>
+                  <td>g.a.s.t.-Mitarbeitende</td>
+                  <td>Sichtung der Durchführungsprotokolle und Sitzpläne; ggf. Anfordern zusätzlicher Stellungnahmen der Prüfstelle.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>2</strong></td>
+                  <td>Prüfungsausschuss</td>
+                  <td>Entscheidung auf Grundlage der Durchführungshinweise und der IntTestV über Ausschluss vor Ort oder nachträglichen Ausschluss.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>3</strong></td>
+                  <td>BAMF (in Zweifelsfällen)</td>
+                  <td>Bei nicht eindeutigen Fällen erfolgt eine zusätzliche Rücksprache mit dem Bundesamt für Migration und Flüchtlinge (BAMF).</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>4</strong></td>
+                  <td>Mitteilung &amp; Status</td>
+                  <td>Benachrichtigung der Teilnehmenden bzw. Prüfstellen und Umsetzung etwaiger Statusänderungen.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inset inset--positive">
+            <p class="inset__title">Ergebnisse und Zertifikate abrufen</p>
+            <p>
+              Teilnehmende, die bei der Anmeldung ein Benutzerkonto angelegt haben, können im DTZ-Teilnehmenden-Portal
+              ihre Prüfungstermine einsehen, ihren Benutzernamen oder ihre E-Mail-Adresse anpassen und das Zertifikat bzw.
+              den Ergebnisbogen herunterladen. Personen ohne Portal-Konto wenden sich direkt an ihre Prüfstelle – diese
+              stellt das Zertifikat bereit und kann bei Bedarf Datenänderungen beantragen.
+            </p>
+          </div>
+
+          <p class="role-note muted-hint" data-role="staff">
+            <strong>Rechnungslegung für Prüfstellen:</strong> Die Zahlungsfrist für Prüfungsrechnungen beträgt 30 Tage ab
+            Rechnungsstellung. Details sind im Prüfstellenportal unter Übersicht &gt; Vorbereitungen DTZ &gt;
+            Arbeitsgrundlagen hinterlegt.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Quellen und rechtliche Grundlagen</strong>
+          <p>
+            Dieser Leitfaden basiert auf den „Hinweisen zur Durchführung und Organisation des Deutsch-Test für Zuwanderer“
+            (Version 2026), der Einführung „DTZ – Ablauf der Prüfung und Regeln für den Prüfungstag“ (Version 2.0, 2025),
+            der Integrationskurstestverordnung (IntTestV vom 09.04.2013), den DTZ-Übungssätzen 1 und 2 sowie den
+            g.a.s.t.-Handreichungen zum Audio-Portal (SEB), zum Teilnehmenden-Portal und zum Prüfungsausschuss.
+          </p>
+        </footer>
+      </main>
+
+      <aside class="side-column" aria-label="Navigation und Rollenfilter">
+        <div>
+          <h2 class="side-block__heading">Schritte im Überblick</h2>
+          <ol class="phase-nav">
+            <li><a class="nav-jump" href="#zeitplan-rechner"><span class="nav-jump__num">0</span><span>Tageszeitplan-Rechner</span></a></li>
+            <li><a class="nav-jump" href="#schritt-1"><span class="nav-jump__num">1</span><span>Vorbereitung &amp; Technik</span></a></li>
+            <li><a class="nav-jump" href="#schritt-2"><span class="nav-jump__num">2</span><span>Identitätskontrolle &amp; Einlass</span></a></li>
+            <li><a class="nav-jump" href="#schritt-3"><span class="nav-jump__num">3</span><span>Schriftlich (100 Min.)</span></a></li>
+            <li><a class="nav-jump" href="#schritt-4"><span class="nav-jump__num">4</span><span>Mündlich (ca. 16 Min.)</span></a></li>
+            <li><a class="nav-jump" href="#schritt-5"><span class="nav-jump__num">5</span><span>Protokolle &amp; Versiegelung</span></a></li>
+            <li><a class="nav-jump" href="#schritt-6"><span class="nav-jump__num">6</span><span>Ausschuss &amp; Ergebnisse</span></a></li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="side-block__heading">Perspektive wählen</h2>
+          <p class="muted-hint" style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            Blenden Sie gezielt Hinweise für Ihre Rolle ein.
+          </p>
+          <div class="role-controls" role="group" aria-label="Rollen-Fokus">
+            <button type="button" class="button button--secondary role-btn is-active" id="role-btn-all" aria-pressed="true" onclick="setRoleFocus('all')">
+              Alle Details anzeigen
+            </button>
+            <button type="button" class="button button--secondary role-btn" id="role-btn-participant" aria-pressed="false" onclick="setRoleFocus('participant')">
+              Fokus: Teilnehmende
+            </button>
+            <button type="button" class="button button--secondary role-btn" id="role-btn-staff" aria-pressed="false" onclick="setRoleFocus('staff')">
+              Fokus: Prüfungsleitung &amp; Aufsicht
+            </button>
+          </div>
+        </div>
+
+        <div class="inset">
+          <p class="inset__title">Technischer Support (g.a.s.t.)</p>
+          <p style="font-size: 0.9375rem;">
+            Bei Problemen im Audio-Portal oder Technik-Check:<br>
+            <strong>E-Mail:</strong> dtz@gast.de<br>
+            <strong>Telefon:</strong> +49 (0)234 36715 500
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Data definitions using backtick template literals
+    const CHECKLIST_ITEMS = [
+      {
+        id: `p1`,
+        role: `participant`,
+        title: `Persönlich bei der zugelassenen Prüfstelle anmelden`,
+        meta: `Teilnehmende · Amtlichen Lichtbildausweis zum Datenabgleich mitbringen`
+      },
+      {
+        id: `p2`,
+        role: `participant`,
+        title: `Bei der Anmeldung Benutzerkonto für das Teilnehmenden-Portal anlegen`,
+        meta: `Teilnehmende · Nur vor Ort bei der Anmeldung möglich (später nicht mehr)`
+      },
+      {
+        id: `p3`,
+        role: `participant`,
+        title: `Gültigen amtlichen Lichtbildausweis am Prüfungstag bereithalten`,
+        meta: `Teilnehmende · Muss während der schriftlichen Prüfung einsehbar am Platz liegen`
+      },
+      {
+        id: `p4`,
+        role: `participant`,
+        title: `Nur erlaubte Dinge mitnehmen (Kugelschreiber, Getränk, Ausweis)`,
+        meta: `Teilnehmende · Handy, Wörterbücher und Notizen bleiben außerhalb des Prüfungsplatzes`
+      },
+      {
+        id: `s1`,
+        role: `staff`,
+        title: `Prüfungstermin im Portal aktivieren & personalisierte E-Mail hinterlegen`,
+        meta: `Prüfungsleitung · Keine Sammeladresse (info@) für DHL-Sendungsverfolgung`
+      },
+      {
+        id: `s2`,
+        role: `staff`,
+        title: `Prüfende mit gültiger Lizenz, § 15 IntV-Zulassung & Portal-Registrierung prüfen`,
+        meta: `Prüfungsleitung · 6-Monats-Unterrichtsverbot und zufällige Paareinteilung beachten`
+      },
+      {
+        id: `s3`,
+        role: `staff`,
+        title: `Aufsichten einteilen (mind. 2 je Raum bei 1–26 TN + 1 Fluraufsicht)`,
+        meta: `Prüfungsleitung · Mindestens eine Aufsicht trägerunabhängig (§ 7 Abs. 2 IntTestV)`
+      },
+      {
+        id: `s4`,
+        role: `staff`,
+        title: `Sicherheitsbelehrung für Personal durchführen & ggf. Hilfsmittel melden`,
+        meta: `Prüfungsleitung · Z. B. Assistenzhunde oder medizinische Geräte vorab an g.a.s.t. melden`
+      },
+      {
+        id: `s5`,
+        role: `staff`,
+        title: `DHL-Lieferung am Montag vor der Prüfung durch berechtigte Personen annehmen`,
+        meta: `Prüfungsleitung · Vollständigkeit aller Pakete und Sicherheitsumschläge prüfen`
+      },
+      {
+        id: `s6`,
+        role: `staff`,
+        title: `Technik-Check im Safe Exam Browser (DTZ-Audioportal.seb) vorab durchführen`,
+        meta: `Prüfungsleitung · Audiodatei max. 24 Std. vorab laden; SEB bis nach Hörverstehen geöffnet lassen`
+      }
+    ];
+
+    const DESK_ITEMS = [
+      {
+        id: `ausweis`,
+        name: `Amtlicher Lichtbildausweis`,
+        allowed: true,
+        tag: `Erlaubt & Pflicht`,
+        detail: `Muss bei der zweifachen Einlasskontrolle vorgezeigt werden und während der gesamten schriftlichen Prüfung gut sichtbar am Platz liegen.`
+      },
+      {
+        id: `stift`,
+        name: `Kugelschreiber / Ersatzstift`,
+        allowed: true,
+        tag: `Erlaubt`,
+        detail: `Für das Markieren auf dem Antwortbogen und den Schreibbogen erforderlich. Die Prüfstelle hält im Raum Ersatz-Kugelschreiber bereit.`
+      },
+      {
+        id: `unterlagen`,
+        name: `Prüfungsunterlagen`,
+        allowed: true,
+        tag: `Erlaubt`,
+        detail: `Aufgabenhefte und personalisierte Antwortbögen (Hören/Lesen gemeinsam, Schreibbogen getrennt zu Beginn von Schreiben).`
+      },
+      {
+        id: `getraenk`,
+        name: `Ein Getränk`,
+        allowed: true,
+        tag: `Erlaubt`,
+        detail: `Ein Getränk ist auf dem Tisch im Prüfungsraum ausdrücklich gestattet.`
+      },
+      {
+        id: `handy`,
+        name: `Mobiltelefon / Smartphone`,
+        allowed: false,
+        tag: `Nicht erlaubt`,
+        detail: `Darf nicht auf dem Tisch oder am Körper geführt werden. Die Nutzung gilt als Täuschungsversuch (§ 8 IntTestV) und führt zum Ausschluss.`
+      },
+      {
+        id: `woerterbuch`,
+        name: `Wörterbuch / Übersetzer`,
+        allowed: false,
+        tag: `Nicht erlaubt`,
+        detail: `Analoge und digitale Wörterbücher oder Übersetzungshilfen sind während des gesamten DTZ untersagt.`
+      },
+      {
+        id: `notizzettel`,
+        name: `Eigenes Notizpapier`,
+        allowed: false,
+        tag: `Nicht erlaubt`,
+        detail: `Eigene Zettel oder Vorlagen dürfen nicht verwendet werden; Notizen gehören ausschließlich in das Aufgabenheft.`
+      },
+      {
+        id: `smartwatch`,
+        name: `Smartwatch / elektronische Uhr`,
+        allowed: false,
+        tag: `Nicht erlaubt`,
+        detail: `Elektronische Kommunikations- und Speichergeräte am Platz gelten als unzulässiges Hilfsmittel.`
+      }
+    ];
+
+    const WRITTEN_MODULES = {
+      hoeren: {
+        title: `Teilmodul 1: Hören (ca. 25 Minuten · 4 Teile · 20 Items)`,
+        summary: `Die Audioaufnahme wird zentral über das DTZ-Audio-Portal im Safe Exam Browser (SEB) abgespielt. Nach Abschluss des Hörverstehens ist ein späteres Zurückblättern zu diesen Aufgaben verboten.`,
+        parts: [
+          { part: `Teil 1`, task: `Ansagen am Telefon und öffentliche Durchsagen verstehen`, type: `Multiple Choice`, items: `4` },
+          { part: `Teil 2`, task: `Kurze Informationen in den Medien verstehen`, type: `Multiple Choice`, items: `5` },
+          { part: `Teil 3`, task: `Alltägliche Gespräche verstehen`, type: `Richtig/Falsch & Multiple Choice`, items: `8 (4 + 4)` },
+          { part: `Teil 4`, task: `Unterschiedliche Meinungen zu einem Thema verstehen`, type: `Zuordnung (a–f zu Aussagen 18–20)`, items: `3` }
+        ],
+        rules: [
+          `Audio startet zentral über DTZ-Audioportal.seb; die Datei wird beim Beenden des SEB gelöscht.`,
+          `Lösungen werden auf dem gemeinsamen Antwortbogen (Hören/Lesen) markiert.`,
+          `Nach dem Ende der Hörzeit sofort zum Prüfungsteil Lesen übergehen – kein Zurückblättern.`
+        ],
+        sampleTitle: `Aufgabenbeispiel aus Übungssatz 2 (Hören Teil 3, Aufgabe 17)`,
+        samplePrompt: `Aussage nach einem Alltagsgespräch: „Die Königstraße ist …“`,
+        sampleOptions: [
+          { id: `a`, text: `a) die nächste Straße rechts`, correct: false },
+          { id: `b`, text: `b) ganz in der Nähe`, correct: true },
+          { id: `c`, text: `c) zu Fuß 30 Minuten entfernt`, correct: false }
+        ],
+        sampleExplanation: `In Teil 3 wechseln sich Richtig/Falsch-Fragen (Kontext) und Multiple-Choice-Aufgaben (Detailverständnis) ab.`
+      },
+      lesen: {
+        title: `Teilmodul 2: Lesen (45 Minuten · 5 Teile · 25 Items)`,
+        summary: `Fünf aufeinander aufbauende Leseteile vom schnellen Orientieren in Verzeichnissen bis zum Wortschatz in formellen Briefen. Stop-Hinweise zwischen den Teilen beachten.`,
+        parts: [
+          { part: `Teil 1`, task: `Kataloge, Register und Verzeichnisse verstehen`, type: `Multiple Choice`, items: `5` },
+          { part: `Teil 2`, task: `Allgemeine und spezifische Informationen in Anzeigen`, type: `Zuordnungsaufgaben`, items: `5` },
+          { part: `Teil 3`, task: `Pressetexte und formelle Mitteilungen verstehen`, type: `Richtig/Falsch & Multiple Choice`, items: `6 (3 + 3)` },
+          { part: `Teil 4`, task: `Informationsbroschüren verstehen`, type: `Richtig/Falsch-Aufgaben`, items: `3` },
+          { part: `Teil 5`, task: `Wörter in einem Brief ergänzen`, type: `Multiple Choice`, items: `6` }
+        ],
+        rules: [
+          `Bearbeitungszeit exakt 45 Minuten ohne Pause.`,
+          `Kein Zurückblättern zu Hören und kein Vorblättern zu Schreiben.`,
+          `Am Ende der 45 Minuten werden die Aufgabenhefte bzw. der Antwortbogen gemäß Checkliste gesichert.`
+        ],
+        sampleTitle: `Aufgabenbeispiel aus Übungssatz 1 (Lesen Teil 1, Aufgabe 23)`,
+        samplePrompt: `Orientierung im Verzeichnis eines Bürgeramts: „Sie brauchen einen neuen Führerschein.“`,
+        sampleOptions: [
+          { id: `a`, text: `a) EG`, correct: false },
+          { id: `b`, text: `b) 1. OG`, correct: true },
+          { id: `c`, text: `c) anderes Stockwerk`, correct: false }
+        ],
+        sampleExplanation: `In Teil 1 wählen Sie anhand eines Behörden- oder Kaufhausverzeichnisses zwischen zwei genannten Stockwerken oder „anderes Stockwerk“.`
+      },
+      schreiben: {
+        title: `Teilmodul 3: Schreiben (30 Minuten · 1 Aufgabe · Wahl A oder B)`,
+        summary: `Zu Beginn des Prüfungsteils wird der separate Schreibbogen ausgeteilt. Die Teilnehmenden prüfen erneut ihre persönlichen Daten auf dem Bogen und wählen zwischen Aufgabe A oder Aufgabe B.`,
+        parts: [
+          { part: `Aufgabe`, task: `Eine kommunikative Schreibaufgabe (Brief / Mitteilung, Wahl A oder B)`, type: `Freier Text auf Schreibbogen`, items: `1` }
+        ],
+        rules: [
+          `Gemeinsamer Beginn; die Aufsicht notiert den Zeitpunkt des Bearbeitungsendes sichtbar an der Tafel.`,
+          `5 Minuten vor Ablauf sagt die Aufsicht die Restzeit an und erinnert an das Ankreuzen von Aufgabe A oder B.`,
+          `Nach 30 Minuten bleiben alle sitzen, bis Schreibbögen (inkl. A/B-Kontrolle) und Aufgabenhefte vollständig eingesammelt sind.`
+        ],
+        sampleTitle: `Wichtige Markierung auf dem Schreibbogen`,
+        samplePrompt: `Was muss vor dem Abgeben unbedingt auf dem Schreibbogen markiert sein?`,
+        sampleOptions: [
+          { id: `a`, text: `Aufgabe A oder B ankreuzen`, correct: true },
+          { id: `b`, text: `Eigenen Namen in Druckschrift ergänzen`, correct: false },
+          { id: `c`, text: `Punkte der Leseteile übertragen`, correct: false }
+        ],
+        sampleExplanation: `Die Bögen sind bereits personalisiert; entscheidend beim Einsammeln ist das eindeutige Ankreuzen von Aufgabe A oder B.`
+      }
+    };
+
+    const ORAL_DATA = {
+      pair: {
+        title: `Ablauf der Paarprüfung (ca. 16 Min. Gespräch + ca. 4 Min. Bewertung)`,
+        phases: [
+          {
+            id: `t1`,
+            name: `Teil 1: Über sich sprechen`,
+            minutes: 4,
+            pct: 20,
+            cls: `bar-seg--1`,
+            durationLabel: `ca. 4 Min.`,
+            material: `Beide Teilnehmende (A und B) erhalten dasselbe Aufgabenblatt.`,
+            taskDesc: `Beide stellen sich nacheinander anhand der vorgegebenen Stichpunkte vor. Im Anschluss stellt die prüfende Person jeweils eine Zusatzfrage.`,
+            example: `Stichpunkte aus Übungssatz 2: Name · Geburtsort · Wohnort · Arbeit/Beruf · Familie · Sprachen. Impuls: „Würden Sie sich bitte vorstellen? Erzählen Sie bitte etwas über sich.“`,
+            examinerRole: `Gesprächspartner/-in leitet das Gespräch und stellt die Zusatzfrage; Bewerter/-in protokolliert und bewertet im Hintergrund.`
+          },
+          {
+            id: `t2`,
+            name: `Teil 2: Über Erfahrungen sprechen`,
+            minutes: 6,
+            pct: 30,
+            cls: `bar-seg--2`,
+            durationLabel: `ca. 6 Min.`,
+            material: `Beide Teilnehmende erhalten unterschiedliche Fotos zu einem Thema.`,
+            taskDesc: `A und B berichten nacheinander über ihr Foto („Was sehen Sie auf dem Foto? Welche Situation zeigt dieses Bild?“). Danach folgen Rückfragen und Sprechimpulse der Prüfenden.`,
+            example: `Ein Austausch der Teilnehmenden über ihre Erfahrungen untereinander ist möglich, wird aber nicht ausdrücklich verlangt.`,
+            examinerRole: `Achtet auf gerechte Redeanteile und greift Inhalte der Teilnehmenden in den Anschlussfragen auf.`
+          },
+          {
+            id: `t3`,
+            name: `Teil 3: Gemeinsam etwas planen`,
+            minutes: 6,
+            pct: 30,
+            cls: `bar-seg--3`,
+            durationLabel: `ca. 6 Min.`,
+            material: `Beide Teilnehmende erhalten dasselbe Aufgabenblatt mit Leitpunkten.`,
+            taskDesc: `A und B planen gemeinsam eine Aktivität oder Veranstaltung: Ideen einbringen, Vorschläge machen und auf die Vorschläge des Partners bzw. der Partnerin reagieren.`,
+            example: `Bewertungskriterium B1: „Kann ein Gespräch beginnen und in Gang halten. Kann im Gespräch spontan etwas planen, Ideen und Meinungen mitteilen und auf Vorschläge reagieren.“`,
+            examinerRole: `Hält sich im Gespräch zurück, leitet den Übergang ein und beendet den Teil nach ca. 6 Minuten.`
+          },
+          {
+            id: `eval`,
+            name: `Verabschiedung & Bewertung`,
+            minutes: 4,
+            pct: 20,
+            cls: `bar-seg--4`,
+            durationLabel: `ca. 4 Min.`,
+            material: `Bewertungsbögen und Scanbogen (ohne Teilnehmende im Raum).`,
+            taskDesc: `Nach Verabschiedung der Teilnehmenden führen beide Prüfenden zunächst eine individuelle Bewertung durch, beraten sich bei Bedarf und tragen die Ergebnisse auf den Scanbogen ein.`,
+            example: `Anschließend kann für das nächste Paar die Rolle zwischen Gesprächsleitung und Bewertung getauscht werden.`,
+            examinerRole: `Beide Prüfende gleichen ihre Bewertungen ab und dokumentieren eventuelle Besonderheiten im Protokoll.`
+          }
+        ]
+      },
+      single: {
+        title: `Ablauf der Einzelprüfung (ca. 11 Min. Gespräch + ca. 4 Min. Bewertung)`,
+        phases: [
+          {
+            id: `t1`,
+            name: `Teil 1: Über sich sprechen`,
+            minutes: 2,
+            pct: 14,
+            cls: `bar-seg--1`,
+            durationLabel: `ca. 2 Min.`,
+            material: `Aufgabenblatt Teil 1.`,
+            taskDesc: `Bei ungerader Teilnehmendenzahl oder Nachteilsausgleich stellt sich die teilnehmende Person allein vor; die prüfende Person stellt anschließend Zusatzfragen.`,
+            example: `Stichpunkte: Name, Geburtsort, Wohnort, Arbeit/Beruf, Familie, Sprachen.`,
+            examinerRole: `Eine prüfende Person übernimmt die Rolle der Gesprächspartnerin bzw. des Gesprächspartners.`
+          },
+          {
+            id: `t2`,
+            name: `Teil 2: Über Erfahrungen sprechen`,
+            minutes: 3,
+            pct: 20,
+            cls: `bar-seg--2`,
+            durationLabel: `ca. 3 Min.`,
+            material: `Ein Foto zu einem Alltagsthema.`,
+            taskDesc: `Beschreibung des Bildes und Einordnung der Situation, gefolgt von persönlichen Erfahrungsfragen durch die prüfende Person.`,
+            example: `Struktur: Bildinhalt benennen, Einzelheiten beschreiben, eigene Erfahrungen schildern.`,
+            examinerRole: `Gibt gezielte Sprechimpulse zum Thema des Fotos.`
+          },
+          {
+            id: `t3`,
+            name: `Teil 3: Gemeinsam etwas planen`,
+            minutes: 6,
+            pct: 40,
+            cls: `bar-seg--3`,
+            durationLabel: `ca. 6 Min.`,
+            material: `Gemeinsames Planungsblatt mit Stichpunkten.`,
+            taskDesc: `Im Unterschied zur Paarprüfung übernimmt in der Einzelprüfung eine prüfende Person die Rolle der Gesprächspartnerin bzw. des Gesprächspartners für die gemeinsame Planung.`,
+            example: `Die teilnehmende Person soll aktiv Vorschläge machen und auf Impulse der prüfenden Person reagieren.`,
+            examinerRole: `Interagiert als gleichberechtigter Planungspartner auf Augenhöhe.`
+          },
+          {
+            id: `eval`,
+            name: `Verabschiedung & Bewertung`,
+            minutes: 4,
+            pct: 26,
+            cls: `bar-seg--4`,
+            durationLabel: `ca. 4 Min.`,
+            material: `Bewertungsbogen und Scanbogen.`,
+            taskDesc: `Individuelle Bewertung durch beide Prüfende, kurze Abstimmung und Übertrag in den Scanbogen.`,
+            example: `Alle Besonderheiten (z. B. Grund der Einzelprüfung) werden im Durchführungsprotokoll festgehalten.`,
+            examinerRole: `Sicherung der Bewertungsunterlagen für den Rückversand.`
+          }
+        ]
+      }
+    };
+
+    // App State
+    const appState = {
+      roleFocus: `all`,
+      checklistFilter: `all`,
+      checkedIds: [],
+      selectedDeskId: `ausweis`,
+      writtenModule: `hoeren`,
+      sampleAnswers: {},
+      oralMode: `pair`,
+      oralPhaseId: `t1`,
+      schedule: {
+        window: `morning`,
+        start: `09:00`,
+        candidates: 16,
+        buffer: 8
+      }
+    };
+
+    // Time helpers
+    function parseMinutes(timeStr) {
+      const parts = String(timeStr || `09:00`).split(`:`);
+      if (parts.length !== 2) return 540;
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (Number.isNaN(h) || Number.isNaN(m)) return 540;
+      return h * 60 + m;
+    }
+
+    function formatMinutes(totalMin) {
+      const normalized = ((totalMin % 1440) + 1440) % 1440;
+      const h = Math.floor(normalized / 60);
+      const m = normalized % 60;
+      return `${String(h).padStart(2, `0`)}:${String(m).padStart(2, `0`)}`;
+    }
+
+    // Schedule Planner
+    function onWindowChange() {
+      const winEl = document.getElementById(`plan-window`);
+      const startEl = document.getElementById(`plan-start`);
+      if (!winEl || !startEl) return;
+      if (winEl.value === `morning`) {
+        startEl.value = `09:00`;
+      } else {
+        startEl.value = `12:00`;
+      }
+      onScheduleInput();
+    }
+
+    function onScheduleInput() {
+      const winEl = document.getElementById(`plan-window`);
+      const startEl = document.getElementById(`plan-start`);
+      const candEl = document.getElementById(`plan-candidates`);
+      const bufEl = document.getElementById(`plan-buffer`);
+      if (!winEl || !startEl || !candEl || !bufEl) return;
+
+      const win = winEl.value;
+      const startVal = startEl.value || (win === `morning` ? `09:00` : `12:00`);
+      let candidates = parseInt(candEl.value, 10);
+      if (Number.isNaN(candidates) || candidates < 1) candidates = 1;
+      if (candidates > 52) candidates = 52;
+      const buffer = parseInt(bufEl.value, 10) || 8;
+
+      appState.schedule = { window: win, start: startVal, candidates, buffer };
+      renderSchedule();
+      persistState();
+    }
+
+    function renderSchedule() {
+      const { window: win, start, candidates, buffer } = appState.schedule;
+      const startMin = parseMinutes(start);
+
+      const groupEl = document.getElementById(`group-start-time`);
+      const errEl = document.getElementById(`error-start-time`);
+      if (groupEl && errEl) {
+        let errorMsg = ``;
+        if (win === `morning` && startMin > 11 * 60) {
+          errorMsg = `Im Vormittagsfenster muss die Prüfung bis spätestens 11:00 Uhr beginnen.`;
+        } else if (win === `afternoon` && (startMin < 11 * 60 + 30 || startMin > 14 * 60)) {
+          errorMsg = `Im Nachmittagsfenster muss der Start zwischen 11:30 und 14:00 Uhr liegen.`;
+        }
+        if (errorMsg) {
+          groupEl.classList.add(`field-group--error`);
+          errEl.textContent = errorMsg;
+          errEl.hidden = false;
+        } else {
+          groupEl.classList.remove(`field-group--error`);
+          errEl.textContent = ``;
+          errEl.hidden = true;
+        }
+      }
+
+      // Calculate staff & oral slots
+      const rooms = candidates > 26 ? 2 : 1;
+      const invigilators = rooms * 2;
+      const commissions = candidates >= 27 ? 2 : 1;
+      const pairs = Math.floor(candidates / 2);
+      const singles = candidates % 2;
+      const totalOralSlots = pairs + singles;
+      const oralMinutesPerSlotPair = 20;
+      const oralMinutesSingle = 15;
+      const totalOralMinutesWork = pairs * oralMinutesPerSlotPair + singles * oralMinutesSingle;
+      const oralWallMinutes = Math.ceil(totalOralMinutesWork / commissions);
+
+      // Build chronological timeline
+      const tEinlass = startMin - 30;
+      const tExplainStart = startMin;
+      const tExplainEnd = tExplainStart + 15;
+      const tHoerenStart = tExplainEnd;
+      const tHoerenEnd = tHoerenStart + 25;
+      const tLesenStart = tHoerenEnd + buffer;
+      const tLesenEnd = tLesenStart + 45;
+      const tSchreibenStart = tLesenEnd + buffer;
+      const tSchreibenEnd = tSchreibenStart + 30;
+      const tCollectEnd = tSchreibenEnd + buffer;
+      const tPauseEnd = tCollectEnd + 20;
+      const tOralStart = tPauseEnd;
+      const tOralEnd = tOralStart + oralWallMinutes;
+      const tWrapEnd = tOralEnd + 15;
+
+      const rows = [
+        { phase: `Vorlauf`, desc: `Einlass, 1. Identitätskontrolle & Platzsuche (empfohlen 30 Min. vorab)`, dur: `30 Min.`, time: `${formatMinutes(tEinlass)}–${formatMinutes(tExplainStart)} Uhr` },
+        { phase: `Offizieller Beginn`, desc: `Erläuterung Ablauf, Täuschungsbelehrung & Datenprüfung (Einlassschluss!)`, dur: `15 Min.`, time: `${formatMinutes(tExplainStart)}–${formatMinutes(tExplainEnd)} Uhr` },
+        { phase: `Schriftlich · Teil 1`, desc: `Hören (4 Teile, 20 Items über SEB Audio-Portal)`, dur: `ca. 25 Min.`, time: `${formatMinutes(tHoerenStart)}–${formatMinutes(tHoerenEnd)} Uhr` },
+        { phase: `Schriftlich · Teil 2`, desc: `Lesen (5 Teile, 25 Items, inkl. ${buffer} Min. Wechselzeit davor)`, dur: `45 Min.`, time: `${formatMinutes(tLesenStart)}–${formatMinutes(tLesenEnd)} Uhr` },
+        { phase: `Schriftlich · Teil 3`, desc: `Schreiben (Austeilen Schreibbogen, 1 Aufgabe A/B, inkl. ${buffer} Min. Wechselzeit)`, dur: `30 Min.`, time: `${formatMinutes(tSchreibenStart)}–${formatMinutes(tSchreibenEnd)} Uhr` },
+        { phase: `Sicherung & Pause`, desc: `Einsammeln, Versiegeln blauer Umschläge & Pause vor mündlichem Teil`, dur: `${buffer + 20} Min.`, time: `${formatMinutes(tSchreibenEnd)}–${formatMinutes(tPauseEnd)} Uhr` },
+        { phase: `Mündliche Prüfung`, desc: `2. Identitätskontrolle & ${pairs} Paarprüfung(en)${singles ? ` + 1 Einzelprüfung` : ``} (${commissions} Kommission${commissions > 1 ? `en` : ``})`, dur: `ca. ${oralWallMinutes} Min.`, time: `${formatMinutes(tOralStart)}–${formatMinutes(tOralEnd)} Uhr` },
+        { phase: `Nachbereitung`, desc: `Abschluss Durchführungsprotokolle & Sicherung Scanbögen`, dur: `15 Min.`, time: `${formatMinutes(tOralEnd)}–${formatMinutes(tWrapEnd)} Uhr` }
+      ];
+
+      const kpiEnd = document.getElementById(`kpi-end-time`);
+      const kpiStaff = document.getElementById(`kpi-staff`);
+      const kpiOral = document.getElementById(`kpi-oral-slots`);
+      if (kpiEnd) kpiEnd.textContent = `ca. ${formatMinutes(tWrapEnd)} Uhr`;
+      if (kpiStaff) {
+        kpiStaff.textContent = `${invigilators} Raumaufsichten (mind. ${rooms} trägerunabhängig) + 1 Fluraufsicht · ${commissions * 2} Prüfende`;
+      }
+      if (kpiOral) {
+        kpiOral.textContent = `${pairs} Paare (à ca. 20 Min. inkl. Bewertung)${singles ? ` + 1 Einzelprüfung (à ca. 15 Min.)` : ``} = ${totalOralSlots} Durchgänge`;
+      }
+
+      const tbody = document.getElementById(`planner-table-body`);
+      if (tbody) {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.phase}</strong></td>
+            <td>${r.desc}</td>
+            <td class="num">${r.dur}</td>
+            <td class="num">${r.time}</td>
+          </tr>
+        `).join(``);
+      }
+    }
+
+    // Role Focus
+    function setRoleFocus(role) {
+      appState.roleFocus = role;
+      document.body.setAttribute(`data-role-focus`, role);
+
+      const ids = [`all`, `participant`, `staff`];
+      ids.forEach(r => {
+        const btn = document.getElementById(`role-btn-${r}`);
+        if (btn) {
+          const active = r === role;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      });
+
+      if (role === `participant` || role === `staff`) {
+        setChecklistFilter(role, true);
+      } else {
+        setChecklistFilter(`all`, true);
+      }
+      persistState();
+    }
+
+    // Checklist
+    function setChecklistFilter(filter, skipPersist) {
+      appState.checklistFilter = filter;
+      [`all`, `participant`, `staff`].forEach(f => {
+        const btn = document.getElementById(`cl-tab-${f}`);
+        if (btn) {
+          const active = f === filter;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      });
+      renderChecklist();
+      if (!skipPersist) persistState();
+    }
+
+    function toggleChecklistItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function handleChecklistReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Erneut klicken zum Bestätigen`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Checkliste zurücksetzen`;
+      appState.checkedIds = [];
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const ul = document.getElementById(`prep-checklist`);
+      const prog = document.getElementById(`checklist-progress-label`);
+      if (!ul) return;
+
+      const visibleItems = CHECKLIST_ITEMS.filter(item =>
+        appState.checklistFilter === `all` || item.role === appState.checklistFilter
+      );
+
+      const totalDone = appState.checkedIds.length;
+      if (prog) {
+        prog.textContent = `${totalDone} von ${CHECKLIST_ITEMS.length} Punkten erledigt (wird automatisch gespeichert)`;
+      }
+
+      ul.innerHTML = visibleItems.map(item => {
+        const isChecked = appState.checkedIds.includes(item.id);
+        return `
+          <li class="checklist-item">
+            <label class="check-label">
+              <input class="check-input" type="checkbox" ${isChecked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}')">
+              <span class="check-text">
+                <span class="check-title">${item.title}</span>
+                <span class="check-meta">${item.meta}</span>
+              </span>
+            </label>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    // Desk Item Inspector (Step 2)
+    function selectDeskItem(id) {
+      appState.selectedDeskId = id;
+      renderDeskGrid();
+      persistState();
+    }
+
+    function renderDeskGrid() {
+      const grid = document.getElementById(`desk-grid`);
+      const detailBox = document.getElementById(`desk-detail`);
+      const detailTitle = document.getElementById(`desk-detail-title`);
+      const detailBody = document.getElementById(`desk-detail-body`);
+      if (!grid || !detailBox || !detailTitle || !detailBody) return;
+
+      grid.innerHTML = DESK_ITEMS.map(item => {
+        const active = item.id === appState.selectedDeskId;
+        const tagClass = item.allowed ? `status-tag status-tag--positive` : `status-tag status-tag--error`;
+        return `
+          <button type="button" class="desk-item-btn" aria-pressed="${active ? `true` : `false`}" onclick="selectDeskItem('${item.id}')">
+            <span class="${tagClass}">${item.tag}</span>
+            <span class="desk-item-btn__name">${item.name}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const selected = DESK_ITEMS.find(i => i.id === appState.selectedDeskId) || DESK_ITEMS[0];
+      detailBox.className = selected.allowed ? `inset inset--positive` : `inset inset--error`;
+      detailTitle.textContent = `${selected.name} — ${selected.tag}`;
+      detailBody.textContent = selected.detail;
+    }
+
+    // Written Module Explorer (Step 3)
+    function selectWrittenModule(modKey) {
+      appState.writtenModule = modKey;
+      [`hoeren`, `lesen`, `schreiben`].forEach(k => {
+        const btn = document.getElementById(`mod-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === modKey ? `true` : `false`);
+      });
+      renderWrittenModule();
+      persistState();
+    }
+
+    function answerSample(modKey, optId) {
+      appState.sampleAnswers[modKey] = optId;
+      renderWrittenModule();
+      persistState();
+    }
+
+    function renderWrittenModule() {
+      const panel = document.getElementById(`written-module-panel`);
+      if (!panel) return;
+      const mod = WRITTEN_MODULES[appState.writtenModule] || WRITTEN_MODULES.hoeren;
+      const chosenId = appState.sampleAnswers[appState.writtenModule] || ``;
+      const chosenOpt = mod.sampleOptions.find(o => o.id === chosenId);
+
+      let feedbackHtml = ``;
+      if (chosenOpt) {
+        const cls = chosenOpt.correct ? `inset inset--positive` : `inset inset--error`;
+        const verdict = chosenOpt.correct ? `Richtig erkannt.` : `Nicht ganz zutreffend.`;
+        feedbackHtml = `
+          <div class="${cls}" style="margin: var(--space-sm) 0 0 0;">
+            <p class="inset__title">${verdict}</p>
+            <p>${mod.sampleExplanation}</p>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div>
+          <h3>${mod.title}</h3>
+          <p style="margin-top: var(--space-xs);">${mod.summary}</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="handbook-table" aria-label="Aufbau ${mod.title}">
+            <thead>
+              <tr>
+                <th>Teil</th>
+                <th>Aufgabenstellung</th>
+                <th>Aufgabentyp</th>
+                <th class="num">Items</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mod.parts.map(p => `
+                <tr>
+                  <td><strong>${p.part}</strong></td>
+                  <td>${p.task}</td>
+                  <td>${p.type}</td>
+                  <td class="num">${p.items}</td>
+                </tr>
+              `).join(``)}
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <strong>Wichtige Durchführungsregeln:</strong>
+          <ul style="margin-top: var(--space-xs);">
+            ${mod.rules.map(r => `<li>${r}</li>`).join(``)}
+          </ul>
+        </div>
+
+        <div class="sample-box">
+          <span class="status-tag">${mod.sampleTitle}</span>
+          <p style="margin: 0;"><strong>${mod.samplePrompt}</strong></p>
+          <div class="sample-options">
+            ${mod.sampleOptions.map(o => `
+              <button type="button"
+                      class="button button--secondary ${chosenId === o.id ? `is-active` : ``}"
+                      aria-pressed="${chosenId === o.id ? `true` : `false`}"
+                      onclick="answerSample('${appState.writtenModule}', '${o.id}')">
+                ${o.text}
+              </button>
+            `).join(``)}
+          </div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    // Oral Exam Explorer (Step 4)
+    function setOralMode(mode) {
+      appState.oralMode = mode;
+      [`pair`, `single`].forEach(m => {
+        const btn = document.getElementById(`oral-mode-${m}`);
+        if (btn) {
+          const active = m === mode;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      });
+      renderOralExplorer();
+      persistState();
+    }
+
+    function selectOralPhase(phaseId) {
+      appState.oralPhaseId = phaseId;
+      renderOralExplorer();
+      persistState();
+    }
+
+    function renderOralExplorer() {
+      const data = ORAL_DATA[appState.oralMode] || ORAL_DATA.pair;
+      const titleEl = document.getElementById(`oral-chart-title`);
+      const stripEl = document.getElementById(`oral-bar-strip`);
+      const trackEl = document.getElementById(`oral-bar-track`);
+      const panelEl = document.getElementById(`oral-phase-panel`);
+      if (!titleEl || !stripEl || !trackEl || !panelEl) return;
+
+      titleEl.textContent = data.title;
+
+      stripEl.innerHTML = data.phases.map((ph, idx) => `
+        <div class="bar-strip bar-strip--${idx + 1}" style="width: ${ph.pct}%;"></div>
+      `).join(``);
+
+      trackEl.innerHTML = data.phases.map(ph => {
+        const active = ph.id === appState.oralPhaseId;
+        return `
+          <button type="button"
+                  class="bar-seg ${ph.cls}"
+                  aria-pressed="${active ? `true` : `false`}"
+                  onclick="selectOralPhase('${ph.id}')">
+            <span>${ph.name}</span>
+            <span class="tabular muted-hint" style="font-weight: 600;">${ph.durationLabel}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const phase = data.phases.find(p => p.id === appState.oralPhaseId) || data.phases[0];
+      panelEl.innerHTML = `
+        <div>
+          <span class="status-tag">${phase.durationLabel}</span>
+          <h3 style="margin-top: var(--space-xs);">${phase.name}</h3>
+        </div>
+        <dl class="summary-list">
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Material</dt>
+            <dd class="summary-list__val">${phase.material}</dd>
+          </div>
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Ablauf &amp; Aufgabe</dt>
+            <dd class="summary-list__val">${phase.taskDesc}</dd>
+          </div>
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Hinweis / Impuls</dt>
+            <dd class="summary-list__val">${phase.example}</dd>
+          </div>
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Rolle der Prüfenden</dt>
+            <dd class="summary-list__val">${phase.examinerRole}</dd>
+          </div>
+        </dl>
+      `;
+    }
+
+    // Persistence via notebookAppApi
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            roleFocus: appState.roleFocus,
+            checklistFilter: appState.checklistFilter,
+            checkedIds: appState.checkedIds,
+            selectedDeskId: appState.selectedDeskId,
+            writtenModule: appState.writtenModule,
+            sampleAnswers: appState.sampleAnswers,
+            oralMode: appState.oralMode,
+            oralPhaseId: appState.oralPhaseId,
+            schedule: appState.schedule
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in non-hosted preview
+      }
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.roleFocus === `string`) appState.roleFocus = saved.roleFocus;
+      if (typeof saved.checklistFilter === `string`) appState.checklistFilter = saved.checklistFilter;
+      if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+      if (typeof saved.selectedDeskId === `string`) appState.selectedDeskId = saved.selectedDeskId;
+      if (typeof saved.writtenModule === `string` && WRITTEN_MODULES[saved.writtenModule]) {
+        appState.writtenModule = saved.writtenModule;
+      }
+      if (saved.sampleAnswers && typeof saved.sampleAnswers === `object`) {
+        appState.sampleAnswers = saved.sampleAnswers;
+      }
+      if (saved.oralMode === `pair` || saved.oralMode === `single`) {
+        appState.oralMode = saved.oralMode;
+      }
+      if (typeof saved.oralPhaseId === `string`) appState.oralPhaseId = saved.oralPhaseId;
+      if (saved.schedule && typeof saved.schedule === `object`) {
+        appState.schedule = {
+          window: saved.schedule.window || `morning`,
+          start: saved.schedule.start || `09:00`,
+          candidates: Number(saved.schedule.candidates) || 16,
+          buffer: Number(saved.schedule.buffer) || 8
+        };
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      // Sync form inputs with state
+      const winEl = document.getElementById(`plan-window`);
+      const startEl = document.getElementById(`plan-start`);
+      const candEl = document.getElementById(`plan-candidates`);
+      const bufEl = document.getElementById(`plan-buffer`);
+      if (winEl) winEl.value = appState.schedule.window;
+      if (startEl) startEl.value = appState.schedule.start;
+      if (candEl) candEl.value = String(appState.schedule.candidates);
+      if (bufEl) bufEl.value = String(appState.schedule.buffer);
+
+      // Render all views
+      document.body.setAttribute(`data-role-focus`, appState.roleFocus);
+      [`all`, `participant`, `staff`].forEach(r => {
+        const btn = document.getElementById(`role-btn-${r}`);
+        if (btn) {
+          const active = r === appState.roleFocus;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      });
+      [`all`, `participant`, `staff`].forEach(f => {
+        const btn = document.getElementById(`cl-tab-${f}`);
+        if (btn) {
+          const active = f === appState.checklistFilter;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      });
+      [`hoeren`, `lesen`, `schreiben`].forEach(k => {
+        const btn = document.getElementById(`mod-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === appState.writtenModule ? `true` : `false`);
+      });
+      [`pair`, `single`].forEach(m => {
+        const btn = document.getElementById(`oral-mode-${m}`);
+        if (btn) {
+          const active = m === appState.oralMode;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      });
+
+      renderSchedule();
+      renderChecklist();
+      renderDeskGrid();
+      renderWrittenModule();
+      renderOralExplorer();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

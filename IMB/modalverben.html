@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Modalverben im Deutschen (A2) — Bedeutung &amp; Konjugation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. Haven tokens adapted for a calm light-blue learning background */
+      --background: #e6f1fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #d8eaf9;
+      --surface-container-high: #c5dff5;
+
+      /* Ink */
+      --on-surface: #182838;
+      --on-surface-variant: #465a6e;
+
+      /* Rules & borders */
+      --outline: #89a6c1;
+      --outline-variant: #c6dbee;
+
+      /* Accents */
+      --primary: #1a527e;
+      --on-primary: #ffffff;
+      --primary-container: #d3e7fa;
+      --on-primary-container: #113a5c;
+      --secondary: #225c46;
+      --tertiary: #2f7a5d;
+      --error: #a63228;
+      --on-error: #ffffff;
+
+      /* Data & semantic series */
+      --data-1: #1a527e;
+      --data-2: #2f7a5d;
+      --data-3: #9e5324;
+      --data-4: #5a4e7c;
+      --data-context: #b6cadb;
+
+      /* Illustration tokens */
+      --illo-paper: #f4f9fe;
+      --illo-skin: #f5d0b5;
+      --illo-hair: #2c3e50;
+      --illo-shirt: #4a7da8;
+      --illo-shirt-alt: #3c7d64;
+      --illo-sweat: #2b8be0;
+      --illo-warm: #e69a45;
+      --illo-warm-bg: #fdf1e0;
+      --illo-red-soft: #fae4e2;
+      --illo-green-soft: #dff1e9;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* 3. Shared semantic, focus, type, spacing, motion tokens */
+      --positive: #225c46;
+      --positive-bg: #e2f2eb;
+      --warning: #8a4a12;
+      --warning-bg: #fdf1e2;
+      --error-bg: #fceae8;
+      --focus: #1a527e;
+
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+    h1.headline { font-size: var(--display-size); }
+    h2.headline { font-size: var(--headline-size); }
+    h3.headline { font-size: var(--subhead-size); font-weight: 600; }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-tint {
+      background: var(--primary-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    /* Section divider */
+    .section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Header & Jump Nav */
+    .hero {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-copy {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1.02rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+    }
+    .hero-summary {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-verbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .verb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--primary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Buttons & Interactive controls */
+    .btn {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .tag-sage {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .tag-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Section 1: Conjugation Table + Sentence Bracket */
+    .conj-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.conj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 560px;
+    }
+    .conj-table th,
+    .conj-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .conj-table thead th {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--outline);
+    }
+    .conj-table th button.verb-col-btn,
+    .conj-table td button.cell-btn,
+    .conj-table th button.person-row-btn {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .conj-table th button.verb-col-btn:hover,
+    .conj-table td button.cell-btn:hover,
+    .conj-table th button.person-row-btn:hover {
+      background: var(--surface-container);
+    }
+    .conj-table th button.person-row-btn {
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .conj-table .is-col-active {
+      background: var(--primary-container);
+    }
+    .conj-table .is-row-active {
+      background: var(--primary-container);
+    }
+    .conj-table .is-cell-selected {
+      background: var(--primary) !important;
+      color: var(--on-primary) !important;
+      font-weight: 600;
+    }
+    .conj-table.show-rules .has-vowel-shift {
+      box-shadow: inset 0 -3px 0 var(--warning);
+    }
+    .conj-table.show-rules .same-1-3 {
+      background: var(--positive-bg);
+    }
+    .conj-table.show-rules .is-cell-selected {
+      box-shadow: none;
+    }
+
+    .rule-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-size: 0.9375rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .swatch-vowel {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: inset 0 -3px 0 var(--warning);
+      display: inline-block;
+    }
+    .swatch-same {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded);
+      background: var(--positive-bg);
+      border: var(--hairline);
+      display: inline-block;
+    }
+
+    /* Live Satzklammer card */
+    .bracket-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bracket-diagram {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--illo-paper);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .bracket-slot {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+    }
+    .bracket-slot.slot-pos2 {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .bracket-slot.slot-end {
+      border-color: var(--secondary);
+      background: var(--positive-bg);
+    }
+    .slot-pos-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .slot-word {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .bracket-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .example-sentence-big {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .example-sentence-big .hl-verb {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .example-sentence-big .hl-inf {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Section 2: Overview Cards with Pictograms */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .verb-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: start;
+    }
+    .verb-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .verb-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .illo-frame {
+      background: var(--illo-paper);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+    }
+    .illo-frame svg {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      display: block;
+    }
+    .example-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-list li {
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary);
+      font-size: 1rem;
+    }
+    .example-list li.ex-warn {
+      border-left-color: var(--error);
+    }
+    .example-list li.ex-sage {
+      border-left-color: var(--secondary);
+    }
+    .tip-box {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .tip-box strong { color: var(--on-surface); }
+
+    /* Deep Dive Sections (können & sollen) */
+    .deep-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .deep-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .meaning-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .meaning-num {
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Interactive Mini-Trainer inside Deep Dives & Section 5 */
+    .trainer-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .trainer-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .trainer-items {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .trainer-row {
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--illo-paper);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .trainer-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin: 0;
+    }
+    .trainer-context {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .feedback-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-msg.is-visible { display: block; }
+    .feedback-msg.is-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-msg.is-bad {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Comparison Trio Table (müssen vs sollen, nicht müssen vs nicht dürfen, wollen vs möchten) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .compare-pair {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .compare-side {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--illo-paper);
+      border: var(--hairline);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      flex: 1 1 180px;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Container queries */
+    @container (min-width: 420px) {
+      .verb-card-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+        align-items: center;
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-top,
+      .conj-layout,
+      .deep-grid-3,
+      .deep-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .bracket-diagram {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / HERO -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <span class="label">Deutsch als Zweitsprache · Niveau A2</span>
+          <h1 class="headline"><strong>Modalverben</strong> im Deutschen — Konjugation und Bedeutung</h1>
+          <p class="hero-lede">
+            Mit Modalverben zeigst du, ob etwas eine Pflicht, eine Fähigkeit, eine Erlaubnis, ein Wunsch oder ein Auftrag ist. Hier lernst du alle sechs Modalverben mit einfachen Erklärungen, Bild-Piktogrammen und interaktiven Übungen.
+          </p>
+        </div>
+        <aside class="hero-summary" aria-label="Die sechs Modalverben auf einen Blick">
+          <span class="label">Alle 6 Modalverben auf Niveau A2</span>
+          <div class="hero-verbs">
+            <span class="verb-pill">müssen</span>
+            <span class="verb-pill">können</span>
+            <span class="verb-pill">dürfen</span>
+            <span class="verb-pill">wollen</span>
+            <span class="verb-pill">sollen</span>
+            <span class="verb-pill">möchten</span>
+          </div>
+          <p class="caption-sage">
+            Merke: Ein Modalverb steht meistens auf Position 2 — das zweite Verb steht im Infinitiv am Ende.
+          </p>
+        </aside>
+      </div>
+
+      <nav class="jump-nav" aria-label="Abschnitte auf dieser Seite">
+        <a class="jump-link" href="#konjugation">1. Präsens-Konjugation</a>
+        <a class="jump-link" href="#ueberblick">2. Bedeutungen im Überblick</a>
+        <a class="jump-link" href="#koennen-vertiefung">3. Vertiefung: können</a>
+        <a class="jump-link" href="#sollen-vertiefung">4. Vertiefung: sollen</a>
+        <a class="jump-link" href="#trainer">5. A2-Alltagstrainer</a>
+      </nav>
+    </header>
+
+    <main class="section">
+      <!-- SECTION 1: PRÄSENS-KONJUGATIONSTABELLE & SATZKLAMMER -->
+      <section class="section" id="konjugation" aria-labelledby="h-konjugation">
+        <div class="section-head">
+          <span class="label">Schritt 1 · Formen und Satzbau</span>
+          <h2 class="headline" id="h-konjugation">Die <strong>Präsens-Konjugation</strong> und die Satzklammer</h2>
+          <p class="prose">
+            Im Singular (bei <em>ich</em>, <em>du</em>, <em>er/sie/es/man</em>) wechseln <strong>müssen</strong>, <strong>können</strong>, <strong>dürfen</strong> und <strong>wollen</strong> ihren Vokal. Außerdem haben die 1. Person (<em>ich</em>) und die 3. Person (<em>er/sie/es/man</em>) <strong>keine Endung</strong>. Klicke auf ein Feld in der Tabelle, um den Satzbau rechts live zu testen.
+          </p>
+        </div>
+
+        <div class="conj-layout">
+          <div class="panel">
+            <div class="table-controls">
+              <span class="label">Präsens-Tabelle (klickbar)</span>
+              <button type="button" class="btn" id="toggle-rules-btn" aria-pressed="true">
+                <i data-lucide="highlighter" aria-hidden="true"></i>
+                <span>Regeln farbig zeigen</span>
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table class="conj-table show-rules" id="conj-table">
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="label">Person</span></th>
+                    <th scope="col"><button type="button" class="verb-col-btn" data-verb="muessen">müssen</button></th>
+                    <th scope="col"><button type="button" class="verb-col-btn" data-verb="koennen">können</button></th>
+                    <th scope="col"><button type="button" class="verb-col-btn" data-verb="duerfen">dürfen</button></th>
+                    <th scope="col"><button type="button" class="verb-col-btn" data-verb="wollen">wollen</button></th>
+                    <th scope="col"><button type="button" class="verb-col-btn" data-verb="sollen">sollen</button></th>
+                    <th scope="col"><button type="button" class="verb-col-btn" data-verb="moechten">möchten</button></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-person="ich">
+                    <th scope="row"><button type="button" class="person-row-btn" data-person="ich">ich</button></th>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="ich" data-verb="muessen">muss</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="ich" data-verb="koennen">kann</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="ich" data-verb="duerfen">darf</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="ich" data-verb="wollen">will</button></td>
+                    <td><button type="button" class="cell-btn same-1-3" data-person="ich" data-verb="sollen">soll</button></td>
+                    <td><button type="button" class="cell-btn same-1-3" data-person="ich" data-verb="moechten">möchte</button></td>
+                  </tr>
+                  <tr data-person="du">
+                    <th scope="row"><button type="button" class="person-row-btn" data-person="du">du</button></th>
+                    <td><button type="button" class="cell-btn has-vowel-shift" data-person="du" data-verb="muessen">musst</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift" data-person="du" data-verb="koennen">kannst</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift" data-person="du" data-verb="duerfen">darfst</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift" data-person="du" data-verb="wollen">willst</button></td>
+                    <td><button type="button" class="cell-btn" data-person="du" data-verb="sollen">sollst</button></td>
+                    <td><button type="button" class="cell-btn" data-person="du" data-verb="moechten">möchtest</button></td>
+                  </tr>
+                  <tr data-person="er">
+                    <th scope="row"><button type="button" class="person-row-btn" data-person="er">er, sie, es, man</button></th>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="er" data-verb="muessen">muss</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="er" data-verb="koennen">kann</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="er" data-verb="duerfen">darf</button></td>
+                    <td><button type="button" class="cell-btn has-vowel-shift same-1-3" data-person="er" data-verb="wollen">will</button></td>
+                    <td><button type="button" class="cell-btn same-1-3" data-person="er" data-verb="sollen">soll</button></td>
+                    <td><button type="button" class="cell-btn same-1-3" data-person="er" data-verb="moechten">möchte</button></td>
+                  </tr>
+                  <tr data-person="wir">
+                    <th scope="row"><button type="button" class="person-row-btn" data-person="wir">wir</button></th>
+                    <td><button type="button" class="cell-btn" data-person="wir" data-verb="muessen">müssen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="wir" data-verb="koennen">können</button></td>
+                    <td><button type="button" class="cell-btn" data-person="wir" data-verb="duerfen">dürfen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="wir" data-verb="wollen">wollen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="wir" data-verb="sollen">sollen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="wir" data-verb="moechten">möchten</button></td>
+                  </tr>
+                  <tr data-person="ihr">
+                    <th scope="row"><button type="button" class="person-row-btn" data-person="ihr">ihr</button></th>
+                    <td><button type="button" class="cell-btn" data-person="ihr" data-verb="muessen">müsst</button></td>
+                    <td><button type="button" class="cell-btn" data-person="ihr" data-verb="koennen">könnt</button></td>
+                    <td><button type="button" class="cell-btn" data-person="ihr" data-verb="duerfen">dürft</button></td>
+                    <td><button type="button" class="cell-btn" data-person="ihr" data-verb="wollen">wollt</button></td>
+                    <td><button type="button" class="cell-btn" data-person="ihr" data-verb="sollen">sollt</button></td>
+                    <td><button type="button" class="cell-btn" data-person="ihr" data-verb="moechten">möchtet</button></td>
+                  </tr>
+                  <tr data-person="sie">
+                    <th scope="row"><button type="button" class="person-row-btn" data-person="sie">sie, Sie</button></th>
+                    <td><button type="button" class="cell-btn" data-person="sie" data-verb="muessen">müssen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="sie" data-verb="koennen">können</button></td>
+                    <td><button type="button" class="cell-btn" data-person="sie" data-verb="duerfen">dürfen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="sie" data-verb="wollen">wollen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="sie" data-verb="sollen">sollen</button></td>
+                    <td><button type="button" class="cell-btn" data-person="sie" data-verb="moechten">möchten</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-legend">
+              <div class="legend-item">
+                <span class="swatch-vowel" aria-hidden="true"></span>
+                <span><strong>Vokalwechsel</strong> im Singular (ü→u, ö→a, ü→a, o→i)</span>
+              </div>
+              <div class="legend-item">
+                <span class="swatch-same" aria-hidden="true"></span>
+                <span><strong>1. &amp; 3. Person Singular</strong> sind immer gleich (keine Endung, bei <em>möchten</em>: -e)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel bracket-card" aria-live="polite">
+            <div>
+              <span class="label">Live-Satzklammer</span>
+              <h3 class="headline" id="bracket-title">müssen — Pflicht</h3>
+            </div>
+
+            <p class="example-sentence-big" id="bracket-sentence">
+              Ich <span class="hl-verb">muss</span> am Montag um 6 Uhr <span class="hl-inf">aufstehen</span>.
+            </p>
+
+            <div class="bracket-diagram">
+              <div class="bracket-slot">
+                <span class="slot-pos-label">Position 1</span>
+                <span class="slot-word" id="slot-p1">Ich</span>
+              </div>
+              <div class="bracket-slot slot-pos2">
+                <span class="slot-pos-label">Position 2 (Modalverb)</span>
+                <span class="slot-word" id="slot-p2">muss</span>
+              </div>
+              <div class="bracket-slot">
+                <span class="slot-pos-label">Mitte</span>
+                <span class="slot-word" id="slot-mid">am Montag um 6 Uhr</span>
+              </div>
+              <div class="bracket-slot slot-end">
+                <span class="slot-pos-label">Ende (Infinitiv)</span>
+                <span class="slot-word" id="slot-end">aufstehen</span>
+              </div>
+            </div>
+
+            <p class="bracket-note" id="bracket-note">
+              Vokalwechsel im Singular: <em>ü → u</em>. Keine Endung bei <em>ich</em> und <em>er/sie/es</em>.
+            </p>
+
+            <div class="panel-tint">
+              <strong>Gut zu wissen:</strong> Wenn die Bedeutung im Gespräch klar ist, darf der Infinitiv am Ende manchmal wegfallen: <em>„Ich möchte einen Kaffee (trinken).“</em> oder <em>„Ich kann Deutsch (sprechen).“</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: BEDEUTUNG DER MODALVERBEN (MÜSSEN, DÜRFEN, WOLLEN, MÖCHTEN + VERWEIS) -->
+      <section class="section" id="ueberblick" aria-labelledby="h-ueberblick">
+        <div class="section-head">
+          <span class="label">Schritt 2 · Bedeutung mit Bild-Piktogrammen</span>
+          <h2 class="headline" id="h-ueberblick">Was drücken <strong>müssen, dürfen, wollen</strong> und <strong>möchten</strong> aus?</h2>
+          <p class="prose">
+            Jedes Modalverb beschreibt eine bestimmte Situation. Die einfachen Piktogramme helfen dir, die genaue Bedeutung sofort zu erkennen. Für <strong>können</strong> und <strong>sollen</strong> gibt es danach eigene Vertiefungen, weil beide Verben mehrere wichtige Bedeutungen haben.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <!-- MÜSSEN -->
+          <div class="card-wrapper">
+            <article class="verb-card">
+              <div class="verb-card-head">
+                <h3 class="verb-title">müssen</h3>
+                <span class="tag tag-warn">Pflicht · Keine Alternative</span>
+              </div>
+              <div class="illo-frame">
+                <!-- Piktogramm: Person schuftet schwer und schwitzt stark -->
+                <svg viewBox="0 0 220 140" role="img" aria-hidden="true">
+                  <rect x="8" y="8" width="204" height="124" rx="10" fill="var(--illo-paper)"/>
+                  <!-- Desk / heavy load -->
+                  <rect x="24" y="96" width="172" height="10" rx="3" fill="var(--outline)"/>
+                  <rect x="128" y="64" width="52" height="32" rx="4" fill="var(--illo-warm-bg)" stroke="var(--warning)" stroke-width="2.5"/>
+                  <line x1="138" y1="74" x2="170" y2="74" stroke="var(--warning)" stroke-width="2"/>
+                  <line x1="138" y1="82" x2="164" y2="82" stroke="var(--warning)" stroke-width="2"/>
+                  <rect x="134" y="42" width="42" height="22" rx="3" fill="var(--illo-warm-bg)" stroke="var(--warning)" stroke-width="2.5"/>
+                  <text x="155" y="57" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="var(--warning)">ARBEIT</text>
+                  <!-- Worker leaning forward pushing / working hard -->
+                  <path d="M48 96 L64 62 L92 64 L88 96 Z" fill="var(--illo-shirt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Arms pushing/typing hard -->
+                  <path d="M84 68 L126 76" stroke="var(--illo-skin)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M84 68 L126 76" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Head tilted with effort -->
+                  <circle cx="80" cy="42" r="16" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <path d="M65 38 C66 26, 92 24, 95 36 C88 32, 72 32, 65 38 Z" fill="var(--illo-hair)"/>
+                  <!-- Strained eyebrows & mouth -->
+                  <line x1="74" y1="39" x2="80" y2="41" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="89" y1="39" x2="83" y2="41" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="77" cy="44" r="1.5" fill="var(--on-surface)"/>
+                  <circle cx="86" cy="44" r="1.5" fill="var(--on-surface)"/>
+                  <path d="M77 51 Q82 48 87 51" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Prominent sweat drops! -->
+                  <path d="M56 32 C56 32, 50 40, 50 43 A4 4 0 0 0 58 43 C58 40, 56 32, 56 32 Z" fill="var(--illo-sweat)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <path d="M104 26 C104 26, 99 33, 99 36 A3.5 3.5 0 0 0 106 36 C106 33, 104 26, 104 26 Z" fill="var(--illo-sweat)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <path d="M108 42 C108 42, 104 48, 104 50.5 A3 3 0 0 0 110 50.5 C110 48, 108 42, 108 42 Z" fill="var(--illo-sweat)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <!-- Effort / stress rays -->
+                  <line x1="58" y1="22" x2="64" y2="27" stroke="var(--warning)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="94" y1="19" x2="90" y2="25" stroke="var(--warning)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="prose">
+                <strong>Bedeutung:</strong> Es gibt <strong>keine Alternative</strong>. Etwas ist notwendig oder eine feste Pflicht.
+              </p>
+              <ul class="example-list">
+                <li>„Ich <strong>muss</strong> heute lange arbeiten.“</li>
+                <li>„Wir <strong>müssen</strong> früh aufstehen.“</li>
+              </ul>
+              <div class="tip-box">
+                <strong>Achtung bei „nicht müssen“:</strong> Es bedeutet <em>keine Pflicht</em> (es ist freiwillig). Beispiel: „Am Sonntag <strong>muss</strong> ich <strong>nicht</strong> arbeiten.“
+              </div>
+            </article>
+          </div>
+
+          <!-- DÜRFEN / NICHT DÜRFEN -->
+          <div class="card-wrapper">
+            <article class="verb-card">
+              <div class="verb-card-head">
+                <h3 class="verb-title">dürfen / nicht dürfen</h3>
+                <span class="tag tag-err">Erlaubnis &amp; Verbot</span>
+              </div>
+              <div class="illo-frame">
+                <!-- Piktogramm: Erlaubt (Grüner Haken + TV) vs. Verbot (Rauchen verboten Schild) -->
+                <svg viewBox="0 0 220 140" role="img" aria-hidden="true">
+                  <rect x="8" y="8" width="204" height="124" rx="10" fill="var(--illo-paper)"/>
+                  <!-- Left: Allowed (TV + Green Check) -->
+                  <rect x="18" y="20" width="84" height="100" rx="8" fill="var(--illo-green-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+                  <rect x="33" y="42" width="54" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+                  <line x1="50" y1="78" x2="70" y2="78" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="88" cy="34" r="11" fill="var(--secondary)"/>
+                  <path d="M83 34 L87 38 L94 30" fill="none" stroke="var(--on-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="60" y="106" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">ERLAUBT</text>
+
+                  <!-- Right: Forbidden (No smoking sign) -->
+                  <rect x="118" y="20" width="84" height="100" rx="8" fill="var(--illo-red-soft)" stroke="var(--error)" stroke-width="1.5"/>
+                  <!-- Cigarette -->
+                  <rect x="140" y="56" width="40" height="8" rx="1.5" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                  <rect x="169" y="56" width="11" height="8" fill="var(--illo-warm)"/>
+                  <!-- Red prohibition circle + slash -->
+                  <circle cx="160" cy="60" r="22" fill="none" stroke="var(--error)" stroke-width="4.5"/>
+                  <line x1="145" y1="45" x2="175" y2="75" stroke="var(--error)" stroke-width="4.5" stroke-linecap="round"/>
+                  <text x="160" y="106" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="var(--error)">VERBOTEN</text>
+                </svg>
+              </div>
+              <p class="prose">
+                <strong>dürfen:</strong> Es ist erlaubt (z. B. durch Eltern, Regeln oder Gesetze).<br>
+                <strong>nicht dürfen:</strong> Es ist <strong>streng verboten</strong>!
+              </p>
+              <ul class="example-list">
+                <li class="ex-sage">„Heute <strong>dürfen</strong> die Kinder eine Stunde fernsehen.“</li>
+                <li class="ex-warn">„Hier <strong>dürfen</strong> Sie <strong>nicht</strong> rauchen!“</li>
+              </ul>
+              <div class="tip-box">
+                <strong>Wichtig:</strong> „Du <strong>darfst</strong> hier <strong>nicht</strong> parken“ = Verbot. „Du <strong>musst</strong> hier nicht parken“ = Du hast eine andere Wahl.
+              </div>
+            </article>
+          </div>
+
+          <!-- WOLLEN -->
+          <div class="card-wrapper">
+            <article class="verb-card">
+              <div class="verb-card-head">
+                <h3 class="verb-title">wollen</h3>
+                <span class="tag">Direkter Wunsch · Plan</span>
+              </div>
+              <div class="illo-frame">
+                <!-- Piktogramm: Person mit klarem Plan / Ziel (Berge & Skiurlaub) -->
+                <svg viewBox="0 0 220 140" role="img" aria-hidden="true">
+                  <rect x="8" y="8" width="204" height="124" rx="10" fill="var(--illo-paper)"/>
+                  <!-- Person pointing decisively -->
+                  <circle cx="62" cy="54" r="15" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <path d="M48 49 C50 38, 74 37, 76 49 Z" fill="var(--illo-hair)"/>
+                  <circle cx="58" cy="54" r="1.5" fill="var(--on-surface)"/>
+                  <circle cx="67" cy="54" r="1.5" fill="var(--on-surface)"/>
+                  <path d="M58 61 Q63 63 68 60" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M44 114 L50 72 L76 72 L82 114 Z" fill="var(--illo-shirt-alt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M74 80 L102 68" stroke="var(--illo-skin)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M74 80 L102 68" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Goal / Thought bubble with mountains -->
+                  <rect x="108" y="22" width="90" height="66" rx="12" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"/>
+                  <polygon points="122,74 146,38 168,74" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>
+                  <polygon points="150,74 169,46 188,74" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>
+                  <polyline points="140,48 146,38 152,48" fill="var(--surface-container-low)"/>
+                  <circle cx="182" cy="36" r="6" fill="var(--illo-warm)"/>
+                  <text x="153" y="106" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">MEIN PLAN</text>
+                </svg>
+              </div>
+              <p class="prose">
+                <strong>Bedeutung:</strong> Ein <strong>direkter, starker Wunsch</strong> oder ein fester Plan für sich selbst.
+              </p>
+              <ul class="example-list">
+                <li>„Ich <strong>will</strong> im Winter Ski-Urlaub machen.“</li>
+                <li>„Meine Tochter <strong>will</strong> am Computer spielen.“</li>
+              </ul>
+              <div class="tip-box">
+                <strong>Höflichkeitstipp:</strong> Zu anderen Menschen klingt „Ich will …!“ oft zu direkt und unhöflich. Im Geschäft oder Café benutzt man lieber <strong>möchten</strong>.
+              </div>
+            </article>
+          </div>
+
+          <!-- MÖCHTEN -->
+          <div class="card-wrapper">
+            <article class="verb-card">
+              <div class="verb-card-head">
+                <h3 class="verb-title">möchten</h3>
+                <span class="tag tag-sage">Höflicher Wunsch</span>
+              </div>
+              <div class="illo-frame">
+                <!-- Piktogramm: Freundliche Café-Szene mit Kaffeetasse & "Bitte" -->
+                <svg viewBox="0 0 220 140" role="img" aria-hidden="true">
+                  <rect x="8" y="8" width="204" height="124" rx="10" fill="var(--illo-paper)"/>
+                  <!-- Friendly smiling person -->
+                  <circle cx="64" cy="56" r="16" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <path d="M49 52 C51 38, 78 38, 79 52 C74 46, 54 46, 49 52 Z" fill="var(--illo-hair)"/>
+                  <circle cx="59" cy="55" r="1.6" fill="var(--on-surface)"/>
+                  <circle cx="69" cy="55" r="1.6" fill="var(--on-surface)"/>
+                  <path d="M58 62 Q64 68 70 62" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M44 116 L50 75 L78 75 L84 116 Z" fill="var(--illo-shirt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Speech bubble "Bitte!" -->
+                  <rect x="88" y="18" width="58" height="26" rx="10" fill="var(--positive-bg)" stroke="var(--secondary)" stroke-width="2"/>
+                  <text x="117" y="35" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">Bitte!</text>
+                  <!-- Coffee cup on saucer -->
+                  <ellipse cx="156" cy="108" rx="34" ry="7" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                  <path d="M134 74 L178 74 L172 104 C170 107, 142 107, 140 104 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M177 80 C188 80, 188 96, 175 96" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Steam lines -->
+                  <path d="M148 66 Q144 58 149 51" fill="none" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M161 66 Q157 57 162 49" fill="none" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="prose">
+                <strong>Bedeutung:</strong> Ein <strong>höflicher, freundlicher Wunsch</strong> — perfekt für Bestellungen, Bitten oder Termine.
+              </p>
+              <ul class="example-list">
+                <li class="ex-sage">„Ich <strong>möchte</strong> einen Kaffee trinken, bitte.“</li>
+                <li class="ex-sage">„Wir <strong>möchten</strong> ein Kilo Tomaten, bitte.“</li>
+              </ul>
+              <div class="tip-box">
+                <strong>Merke:</strong> „möchten“ gibt es nur im Präsens. In der Vergangenheit benutzt man stattdessen „wollte“: <em>„Gestern <strong>wollte</strong> ich einen Tee.“</em>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BESONDERE VERTIEFUNG "KÖNNEN" -->
+      <section class="section" id="koennen-vertiefung" aria-labelledby="h-koennen">
+        <div class="section-head">
+          <span class="label">Schritt 3 · Besondere Vertiefung</span>
+          <h2 class="headline" id="h-koennen">Drei Bedeutungen von <strong>können</strong> — Fähigkeit, Möglichkeit oder Erlaubnis</h2>
+          <p class="prose">
+            Das Modalverb <strong>können</strong> begegnet dir im Alltag sehr oft — es hat aber drei unterschiedliche Bedeutungen. Achte immer auf den Kontext: Habe ich es gelernt? Macht es die Situation möglich? Oder ist es einfach erlaubt?
+          </p>
+        </div>
+
+        <div class="deep-grid-3">
+          <!-- Bedeutung 1: Fähigkeit / Gelerntes -->
+          <article class="meaning-card">
+            <span class="meaning-num">Bedeutung 1 von können</span>
+            <h3 class="headline">Fähigkeit / Gelerntes</h3>
+            <div class="illo-frame">
+              <svg viewBox="0 0 220 130" role="img" aria-hidden="true">
+                <rect x="6" y="6" width="208" height="118" rx="10" fill="var(--illo-paper)"/>
+                <!-- Person with book / speaking fluently -->
+                <circle cx="72" cy="52" r="16" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <path d="M57 48 C59 34, 85 34, 87 48 C81 42, 63 42, 57 48 Z" fill="var(--illo-hair)"/>
+                <circle cx="67" cy="52" r="1.5" fill="var(--on-surface)"/>
+                <circle cx="77" cy="52" r="1.5" fill="var(--on-surface)"/>
+                <path d="M67 59 Q72 64 77 59" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M52 114 L58 72 L86 72 L92 114 Z" fill="var(--illo-shirt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Open book in hands -->
+                <path d="M48 92 L72 86 L96 92 L96 108 L72 102 L48 108 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+                <line x1="72" y1="86" x2="72" y2="102" stroke="var(--on-surface)" stroke-width="2"/>
+                <!-- Speech bubble "Hello!" + stars -->
+                <rect x="108" y="22" width="90" height="36" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="153" y="45" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">Hello! Hallo!</text>
+                <!-- Skill stars -->
+                <polygon points="150,74 153,82 162,82 155,87 157,95 150,90 143,95 145,87 138,82 147,82" fill="var(--illo-warm)"/>
+                <polygon points="182,78 184,84 190,84 185,87 187,93 182,89 177,93 179,87 174,84 180,84" fill="var(--illo-warm)"/>
+              </svg>
+            </div>
+            <p class="prose">
+              <strong>„Ich habe das gelernt.“</strong> Du hast eine Kompetenz oder ein Talent (z. B. eine Sprache, ein Instrument, ein Sport).
+            </p>
+            <ul class="example-list">
+              <li>„Ich <strong>kann</strong> gut Englisch sprechen.“</li>
+              <li>„Meine Schwester <strong>kann</strong> schnell schwimmen.“</li>
+              <li>„Er <strong>kann</strong> Auto fahren.“</li>
+            </ul>
+          </article>
+
+          <!-- Bedeutung 2: Möglichkeit / Chance -->
+          <article class="meaning-card">
+            <span class="meaning-num">Bedeutung 2 von können</span>
+            <h3 class="headline">Möglichkeit / Chance</h3>
+            <div class="illo-frame">
+              <svg viewBox="0 0 220 130" role="img" aria-hidden="true">
+                <rect x="6" y="6" width="208" height="118" rx="10" fill="var(--illo-paper)"/>
+                <!-- Open Cafe / Restaurant sign + snow slope -->
+                <rect x="20" y="24" width="84" height="84" rx="8" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                <rect x="34" y="34" width="56" height="22" rx="4" fill="var(--positive-bg)" stroke="var(--secondary)" stroke-width="1.8"/>
+                <text x="62" y="49" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">OFFEN</text>
+                <!-- Fork & Knife -->
+                <line x1="48" y1="68" x2="48" y2="96" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M44 68 L44 76 M52 68 L52 76" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="74" y1="68" x2="74" y2="96" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M74 68 C80 68, 80 82, 74 82" fill="var(--on-surface)"/>
+                <!-- Right: Snow vs no snow -->
+                <rect x="116" y="24" width="84" height="84" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="124,96 158,48 192,96" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Snowflakes -->
+                <circle cx="136" cy="40" r="3" fill="var(--surface-container-low)"/>
+                <circle cx="180" cy="42" r="3" fill="var(--surface-container-low)"/>
+                <circle cx="158" cy="34" r="3" fill="var(--surface-container-low)"/>
+                <text x="158" y="104" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" fill="var(--primary)">CHANCE</text>
+              </svg>
+            </div>
+            <p class="prose">
+              <strong>„Es gibt die Chance / Situation.“</strong> Die Umstände machen etwas möglich oder unmöglich.
+            </p>
+            <ul class="example-list">
+              <li>„Hier <strong>kann</strong> man gut essen und trinken.“</li>
+              <li>„Ohne Schnee <strong>kann</strong> man nicht Ski fahren.“</li>
+              <li>„Am Wochenende <strong>können</strong> wir lange schlafen.“</li>
+            </ul>
+          </article>
+
+          <!-- Bedeutung 3: Erlaubnis -->
+          <article class="meaning-card">
+            <span class="meaning-num">Bedeutung 3 von können</span>
+            <h3 class="headline">Erlaubnis (wie dürfen)</h3>
+            <div class="illo-frame">
+              <svg viewBox="0 0 220 130" role="img" aria-hidden="true">
+                <rect x="6" y="6" width="208" height="118" rx="10" fill="var(--illo-paper)"/>
+                <!-- Blue Parking Sign P -->
+                <line x1="62" y1="68" x2="62" y2="112" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+                <rect x="38" y="22" width="48" height="48" rx="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="62" y="57" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="var(--on-primary)">P</text>
+                <!-- Little Car -->
+                <path d="M104 94 L112 76 L158 76 L168 94 L184 96 L184 106 L100 106 L100 94 Z" fill="var(--illo-shirt-alt)" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="116" y="80" width="38" height="12" rx="2" fill="var(--surface-container-low)"/>
+                <circle cx="118" cy="107" r="7" fill="var(--on-surface)"/>
+                <circle cx="166" cy="107" r="7" fill="var(--on-surface)"/>
+                <!-- Green check badge -->
+                <circle cx="182" cy="38" r="14" fill="var(--secondary)"/>
+                <path d="M175 38 L180 43 L190 32" fill="none" stroke="var(--on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="prose">
+              <strong>„Es ist nicht verboten.“</strong> Im Alltag benutzen viele Menschen <em>können</em> statt <em>dürfen</em>, um eine Erlaubnis auszudrücken.
+            </p>
+            <ul class="example-list">
+              <li class="ex-sage">„Hier <strong>kann</strong> man parken.“ (= Hier darf man parken.)</li>
+              <li class="ex-sage">„In der Bibliothek <strong>können</strong> Sie Bücher leihen.“</li>
+              <li class="ex-sage">„<strong>Kann</strong> ich hier mit Karte zahlen?“</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interaktiver können-Check -->
+        <div class="trainer-box" id="koennen-trainer">
+          <div class="trainer-head">
+            <div>
+              <span class="label">Übung zu „können“</span>
+              <h3 class="headline">Welche Bedeutung hat <strong>können</strong> hier?</h3>
+            </div>
+            <span class="tag" id="koennen-score">0 / 5 gelöst</span>
+          </div>
+          <div class="trainer-items" id="koennen-items"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: BESONDERE VERTIEFUNG "SOLLEN" -->
+      <section class="section" id="sollen-vertiefung" aria-labelledby="h-sollen">
+        <div class="section-head">
+          <span class="label">Schritt 4 · Besondere Vertiefung</span>
+          <h2 class="headline" id="h-sollen">Zwei Bedeutungen von <strong>sollen</strong> — Auftrag oder Vorschlag</h2>
+          <p class="prose">
+            Bei <strong>sollen</strong> kommt der Impuls fast immer von einer anderen Person oder von einer gemeinsamen Frage. Entweder gibt man eine Anweisung weiter — oder man macht ein freundliches Angebot beziehungsweise einen Vorschlag.
+          </p>
+        </div>
+
+        <div class="deep-grid-2">
+          <!-- Bedeutung 1: Auftrag / Anweisung von einer anderen Person -->
+          <article class="meaning-card">
+            <span class="meaning-num">Bedeutung 1 von sollen</span>
+            <h3 class="headline">Auftrag / Anweisung von einer anderen Person</h3>
+            <div class="illo-frame">
+              <svg viewBox="0 0 220 130" role="img" aria-hidden="true">
+                <rect x="6" y="6" width="208" height="118" rx="10" fill="var(--illo-paper)"/>
+                <!-- Doctor on the left -->
+                <circle cx="52" cy="50" r="14" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.2"/>
+                <path d="M39 46 C41 35, 63 35, 65 46 Z" fill="var(--illo-hair)"/>
+                <path d="M34 114 L40 68 L64 68 L70 114 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Stethoscope -->
+                <path d="M44 68 C44 82, 60 82, 60 68" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+                <circle cx="52" cy="84" r="4" fill="var(--primary)"/>
+                <!-- Doctor speech bubble -->
+                <rect x="74" y="16" width="128" height="30" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+                <text x="138" y="35" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">„Nehmen Sie Tabletten!“</text>
+                <!-- Arrow to patient -->
+                <path d="M96 66 L124 66" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="122,60 132,66 122,72" fill="var(--secondary)"/>
+                <!-- Patient on the right -->
+                <circle cx="164" cy="64" r="14" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.2"/>
+                <path d="M151 60 C153 49, 175 49, 177 60 Z" fill="var(--illo-hair)"/>
+                <path d="M146 114 L152 80 L176 80 L182 114 Z" fill="var(--illo-shirt-alt)" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Pill bottle -->
+                <rect x="184" y="84" width="16" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2"/>
+                <rect x="182" y="79" width="20" height="5" rx="1.5" fill="var(--error)"/>
+              </svg>
+            </div>
+            <p class="prose">
+              <strong>„Eine andere Person sagt: ‚Sie müssen …‘ und ich erzähle das weiter.“</strong> Typisch sind Anweisungen vom Arzt, vom Chef, von der Lehrerin oder von den Eltern.
+            </p>
+            <ul class="example-list">
+              <li>„Der Arzt sagt, ich <strong>soll</strong> die Tabletten nehmen und nicht arbeiten.“</li>
+              <li>„Mein Sohn <strong>soll</strong> heute seine Hausaufgaben machen.“</li>
+              <li>„Wo <strong>soll</strong> der Hund warten?“ (Frage nach einer Regel)</li>
+            </ul>
+          </article>
+
+          <!-- Bedeutung 2: Vorschlag / Angebot / Ratschlag -->
+          <article class="meaning-card">
+            <span class="meaning-num">Bedeutung 2 von sollen</span>
+            <h3 class="headline">Angebot, Vorschlag oder Ratschlag</h3>
+            <div class="illo-frame">
+              <svg viewBox="0 0 220 130" role="img" aria-hidden="true">
+                <rect x="6" y="6" width="208" height="118" rx="10" fill="var(--illo-paper)"/>
+                <!-- Person 1 offering coffee / tickets -->
+                <circle cx="56" cy="54" r="14" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.2"/>
+                <path d="M43 50 C45 38, 67 38, 69 50 Z" fill="var(--illo-hair)"/>
+                <path d="M38 114 L44 72 L68 72 L74 114 Z" fill="var(--illo-shirt)" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Offering arm with coffee mug -->
+                <path d="M68 82 L94 76" stroke="var(--illo-skin)" stroke-width="6" stroke-linecap="round"/>
+                <rect x="94" y="64" width="18" height="20" rx="3" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M112 69 C118 69, 118 79, 112 79" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+                <!-- Question bubble -->
+                <rect x="74" y="16" width="84" height="32" rx="10" fill="var(--positive-bg)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="116" y="37" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">Soll ich …?</text>
+                <!-- Person 2 smiling -->
+                <circle cx="164" cy="56" r="14" fill="var(--illo-skin)" stroke="var(--on-surface)" stroke-width="2.2"/>
+                <path d="M151 52 C153 40, 175 40, 177 52 Z" fill="var(--illo-hair)"/>
+                <path d="M159 61 Q164 66 169 61" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M146 114 L152 74 L176 74 L182 114 Z" fill="var(--illo-shirt-alt)" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="prose">
+              <strong>„Möchtest du, dass ich …?“</strong> In Fragen mit <em>ich</em> oder <em>wir</em> machst du ein freundliches Angebot oder einen gemeinsamen Vorschlag. Auch für Ratschläge benutzt man oft <em>sollen</em>.
+            </p>
+            <ul class="example-list">
+              <li class="ex-sage">„<strong>Soll</strong> ich dir einen Kaffee machen?“ (Angebot)</li>
+              <li class="ex-sage">„<strong>Sollen</strong> wir zusammen ins Kino gehen?“ (Vorschlag)</li>
+              <li class="ex-sage">„Du hast Kopfschmerzen — du <strong>sollst</strong> viel Wasser trinken.“ (Ratschlag)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interaktiver sollen-Check -->
+        <div class="trainer-box" id="sollen-trainer">
+          <div class="trainer-head">
+            <div>
+              <span class="label">Übung zu „sollen“</span>
+              <h3 class="headline">Auftrag von anderen oder Angebot / Vorschlag?</h3>
+            </div>
+            <span class="tag" id="sollen-score">0 / 4 gelöst</span>
+          </div>
+          <div class="trainer-items" id="sollen-items"></div>
+        </div>
+
+        <!-- Wichtige Paare auf einen Blick -->
+        <div class="compare-grid" aria-label="Häufige Verwechslungen auf A2-Niveau">
+          <div class="compare-card">
+            <span class="label">Vergleich 1</span>
+            <h3 class="headline"><strong>müssen</strong> vs. <strong>sollen</strong></h3>
+            <div class="compare-pair">
+              <div class="compare-side">
+                <strong>müssen:</strong> Die Situation zwingt mich.<br>
+                <em>„Der Zug fährt gleich. Ich <strong>muss</strong> laufen.“</em>
+              </div>
+              <div class="compare-side">
+                <strong>sollen:</strong> Eine andere Person sagt es mir.<br>
+                <em>„Der Chef sagt, ich <strong>soll</strong> den Brief schreiben.“</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <span class="label">Vergleich 2</span>
+            <h3 class="headline"><strong>nicht müssen</strong> vs. <strong>nicht dürfen</strong></h3>
+            <div class="compare-pair">
+              <div class="compare-side">
+                <strong>nicht müssen:</strong> Keine Pflicht (freiwillig).<br>
+                <em>„Morgen ist Sonntag. Du <strong>musst nicht</strong> früh aufstehen.“</em>
+              </div>
+              <div class="compare-side">
+                <strong>nicht dürfen:</strong> Verboten!<br>
+                <em>„Im Museum <strong>darfst</strong> du <strong>nicht</strong> fotografieren.“</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <span class="label">Vergleich 3</span>
+            <h3 class="headline"><strong>wollen</strong> vs. <strong>möchten</strong></h3>
+            <div class="compare-pair">
+              <div class="compare-side">
+                <strong>wollen:</strong> Direkter Wunsch oder Plan.<br>
+                <em>„Ich <strong>will</strong> nächstes Jahr Deutsch lernen.“</em>
+              </div>
+              <div class="compare-side">
+                <strong>möchten:</strong> Höflicher Wunsch an andere.<br>
+                <em>„Ich <strong>möchte</strong> bitte ein Glas Wasser.“</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: A2-ALLTAGSTRAINER -->
+      <section class="section" id="trainer" aria-labelledby="h-trainer">
+        <div class="section-head">
+          <span class="label">Schritt 5 · Alles zusammen anwenden</span>
+          <h2 class="headline" id="h-trainer"><strong>Alltags-Trainer:</strong> Welches Modalverb passt?</h2>
+          <p class="prose">
+            Wähle für jede Alltagssituation das passende Modalverb in der richtigen Konjugation. Du bekommst sofort eine kurze Erklärung, warum deine Antwort stimmt oder noch nicht passt.
+          </p>
+        </div>
+
+        <div class="trainer-box">
+          <div class="trainer-head">
+            <div class="progress-wrap" style="flex: 1 1 280px;">
+              <span class="label" id="quiz-progress-label">Fortschritt: 0 von 8 richtig gelöst</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="quiz-progress-fill"></div>
+              </div>
+            </div>
+            <button type="button" class="btn" id="reset-all-btn">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Alle Übungen zurücksetzen</span>
+            </button>
+          </div>
+          <div class="trainer-items" id="main-quiz-items"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="prose">
+        Lernseite Deutsch als Fremdsprache (Niveau A2) · Inhalte zur Konjugation, Satzklammer und Bedeutung der Modalverben angelehnt an die A2-Grammatik von <em>Mein Deutschbuch</em>, <em>Grammatik aktiv / A1–A2</em> und typische Alltagssituationen aus dem <em>Deutsch-Test für Zuwanderer (g.a.s.t.)</em>.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      const VERB_DATA = {
+        muessen: {
+          infinitiv: `müssen`,
+          meaningLabel: `Pflicht / Keine Alternative`,
+          noteVowel: `Vokalwechsel im Singular: ü → u. Keine Endung bei „ich“ und „er/sie/es“.`,
+          notePlain: `Im Plural bleibt der Vokal „ü“ erhalten (wie im Infinitiv).`,
+          forms: {
+            ich: { p1: `Ich`, p2: `muss`, mid: `am Montag um 6 Uhr`, end: `aufstehen` },
+            du: { p1: `Du`, p2: `musst`, mid: `heute viel`, end: `arbeiten` },
+            er: { p1: `Sie`, p2: `muss`, mid: `im dritten Stock`, end: `warten` },
+            wir: { p1: `Wir`, p2: `müssen`, mid: `jetzt schnell`, end: `losgehen` },
+            ihr: { p1: `Ihr`, p2: `müsst`, mid: `morgen früh`, end: `einkaufen` },
+            sie: { p1: `Sie`, p2: `müssen`, mid: `Ihren Ausweis`, end: `zeigen` }
+          }
+        },
+        koennen: {
+          infinitiv: `können`,
+          meaningLabel: `Fähigkeit, Möglichkeit oder Erlaubnis`,
+          noteVowel: `Vokalwechsel im Singular: ö → a. Keine Endung bei „ich“ und „er/sie/es“.`,
+          notePlain: `Im Plural bleibt der Vokal „ö“ erhalten (wie im Infinitiv).`,
+          forms: {
+            ich: { p1: `Ich`, p2: `kann`, mid: `sehr gut Englisch`, end: `sprechen` },
+            du: { p1: `Du`, p2: `kannst`, mid: `hier leider nicht`, end: `parken` },
+            er: { p1: `Er`, p2: `kann`, mid: `schon gut Ski`, end: `fahren` },
+            wir: { p1: `Am Sonntag`, p2: `können`, mid: `wir zusammen`, end: `frühstücken` },
+            ihr: { p1: `Ihr`, p2: `könnt`, mid: `in der Bibliothek Bücher`, end: `leihen` },
+            sie: { p1: `Sie`, p2: `können`, mid: `hier gut essen und`, end: `trinken` }
+          }
+        },
+        duerfen: {
+          infinitiv: `dürfen`,
+          meaningLabel: `Erlaubnis (mit „nicht“: Verbot)`,
+          noteVowel: `Vokalwechsel im Singular: ü → a. Keine Endung bei „ich“ und „er/sie/es“.`,
+          notePlain: `Im Plural bleibt der Vokal „ü“ erhalten (wie im Infinitiv).`,
+          forms: {
+            ich: { p1: `Ich`, p2: `darf`, mid: `heute länger`, end: `schlafen` },
+            du: { p1: `Du`, p2: `darfst`, mid: `hier nicht`, end: `rauchen` },
+            er: { p1: `Das Kind`, p2: `darf`, mid: `eine Stunde`, end: `fernsehen` },
+            wir: { p1: `Wir`, p2: `dürfen`, mid: `im Museum keine Fotos`, end: `machen` },
+            ihr: { p1: `Ihr`, p2: `dürft`, mid: `im Garten laut`, end: `spielen` },
+            sie: { p1: `Hunde`, p2: `dürfen`, mid: `nicht ins Haus`, end: `gehen` }
+          }
+        },
+        wollen: {
+          infinitiv: `wollen`,
+          meaningLabel: `Direkter Wunsch / Fester Plan`,
+          noteVowel: `Vokalwechsel im Singular: o → i. Keine Endung bei „ich“ und „er/sie/es“.`,
+          notePlain: `Im Plural bleibt der Vokal „o“ erhalten (wie im Infinitiv).`,
+          forms: {
+            ich: { p1: `Ich`, p2: `will`, mid: `im Winter Ski-Urlaub`, end: `machen` },
+            du: { p1: `Du`, p2: `willst`, mid: `eine neue Sprache`, end: `lernen` },
+            er: { p1: `Meine Tochter`, p2: `will`, mid: `oft am Computer`, end: `spielen` },
+            wir: { p1: `Wir`, p2: `wollen`, mid: `ein Kilo Tomaten`, end: `kaufen` },
+            ihr: { p1: `Ihr`, p2: `wollt`, mid: `am Wochenende`, end: `wandern` },
+            sie: { p1: `Sie`, p2: `wollen`, mid: `morgen nach Berlin`, end: `fahren` }
+          }
+        },
+        sollen: {
+          infinitiv: `sollen`,
+          meaningLabel: `Auftrag von anderen / Angebot`,
+          noteVowel: `Kein Vokalwechsel! Aber auch hier: keine Endung bei „ich“ und „er/sie/es“.`,
+          notePlain: `Im Plural bleibt „sollen / sollt / sollen“ völlig regelmäßig.`,
+          forms: {
+            ich: { p1: `Ich`, p2: `soll`, mid: `laut Arzt viel Wasser`, end: `trinken` },
+            du: { p1: `Du`, p2: `sollst`, mid: `heute früh nach Hause`, end: `kommen` },
+            er: { p1: `Mein Sohn`, p2: `soll`, mid: `seine Hausaufgaben`, end: `machen` },
+            wir: { p1: `Was`, p2: `sollen`, mid: `wir am Samstag`, end: `mitbringen` },
+            ihr: { p1: `Ihr`, p2: `sollt`, mid: `im Kurs zu zweit`, end: `sprechen` },
+            sie: { p1: `Die Gäste`, p2: `sollen`, mid: `im Flur kurz`, end: `warten` }
+          }
+        },
+        moechten: {
+          infinitiv: `möchten`,
+          meaningLabel: `Höflicher Wunsch`,
+          noteVowel: `Kein Vokalwechsel. „ich“ und „er/sie/es“ enden beide auf „-e“ (möchte).`,
+          notePlain: `Im Plural: möchten / möchtet / möchten.`,
+          forms: {
+            ich: { p1: `Ich`, p2: `möchte`, mid: `bitte einen Kaffee`, end: `trinken` },
+            du: { p1: `Du`, p2: `möchtest`, mid: `gern eine Pizza`, end: `essen` },
+            er: { p1: `Er`, p2: `möchte`, mid: `am Abend ins Kino`, end: `gehen` },
+            wir: { p1: `Am Nachmittag`, p2: `möchten`, mid: `wir zusammen spazieren`, end: `gehen` },
+            ihr: { p1: `Ihr`, p2: `möchtet`, mid: `einen neuen Film`, end: `sehen` },
+            sie: { p1: `Sie`, p2: `möchten`, mid: `Ihren Deutschkurs`, end: `verlängern` }
+          }
+        }
+      };
+
+      const KOENNEN_QUESTIONS = [
+        {
+          id: `k1`,
+          sentence: `„Ich kann sehr gut schwimmen.“`,
+          context: `Du hast es als Kind im Schwimmkurs geübt.`,
+          options: [
+            { id: `faehigkeit`, label: `Fähigkeit / Gelerntes` },
+            { id: `moeglichkeit`, label: `Möglichkeit / Chance` },
+            { id: `erlaubnis`, label: `Erlaubnis` }
+          ],
+          correct: `faehigkeit`,
+          explainOk: `Richtig! Schwimmen ist etwas, das man gelernt und geübt hat.`,
+          explainBad: `Nicht ganz: Schwimmen hat man gelernt — das ist eine Fähigkeit.`
+        },
+        {
+          id: `k2`,
+          sentence: `„Hier gibt es leider keinen Schnee. Man kann nicht Ski fahren.“`,
+          context: `Du hast einen Skikurs gemacht, aber das Wetter passt nicht.`,
+          options: [
+            { id: `faehigkeit`, label: `Fähigkeit / Gelerntes` },
+            { id: `moeglichkeit`, label: `Möglichkeit / Chance` },
+            { id: `erlaubnis`, label: `Erlaubnis` }
+          ],
+          correct: `moeglichkeit`,
+          explainOk: `Genau! Ohne Schnee fehlt die äußere Situation (keine Möglichkeit).`,
+          explainBad: `Schau auf die Situation: Ohne Schnee fehlt die Möglichkeit.`
+        },
+        {
+          id: `k3`,
+          sentence: `„Schau, dort steht das blaue Schild ‚P‘. Da kann man parken.“`,
+          context: `Du suchst einen freien Parkplatz in der Stadt.`,
+          options: [
+            { id: `faehigkeit`, label: `Fähigkeit / Gelerntes` },
+            { id: `moeglichkeit`, label: `Möglichkeit / Chance` },
+            { id: `erlaubnis`, label: `Erlaubnis` }
+          ],
+          correct: `erlaubnis`,
+          explainOk: `Richtig! Das Schild zeigt: Parken ist hier erlaubt (nicht verboten).`,
+          explainBad: `Achte auf das Schild: Hier geht es um eine Erlaubnis (wie „dürfen“).`
+        },
+        {
+          id: `k4`,
+          sentence: `„Sprechen Sie Englisch? Dann können Sie den Job in London bekommen!“`,
+          context: `Die Firma sucht eine Person mit Englischkenntnissen.`,
+          options: [
+            { id: `faehigkeit`, label: `Fähigkeit / Gelerntes` },
+            { id: `moeglichkeit`, label: `Möglichkeit / Chance` },
+            { id: `erlaubnis`, label: `Erlaubnis` }
+          ],
+          correct: `moeglichkeit`,
+          explainOk: `Stimmt! Mit Englisch hast du jetzt die Chance (Möglichkeit) auf den Job.`,
+          explainBad: `Hier geht es um „den Job bekommen“ — das ist eine Chance / Möglichkeit.`
+        },
+        {
+          id: `k5`,
+          sentence: `„Meine Großmutter kann leider kein Auto fahren.“`,
+          context: `Sie hat nie einen Führerschein gemacht.`,
+          options: [
+            { id: `faehigkeit`, label: `Fähigkeit / Gelerntes` },
+            { id: `moeglichkeit`, label: `Möglichkeit / Chance` },
+            { id: `erlaubnis`, label: `Erlaubnis` }
+          ],
+          correct: `faehigkeit`,
+          explainOk: `Richtig! Sie hat es nicht gelernt — es geht um eine Fähigkeit.`,
+          explainBad: `Sie hat es nie gelernt: Das ist eine (fehlende) Fähigkeit.`
+        }
+      ];
+
+      const SOLLEN_QUESTIONS = [
+        {
+          id: `s1`,
+          sentence: `„Der Arzt sagt, ich soll drei Tage im Bett bleiben.“`,
+          context: `Du warst gestern beim Arzt und erzählst es deinem Kollegen.`,
+          options: [
+            { id: `auftrag`, label: `Auftrag / Anweisung von anderen` },
+            { id: `vorschlag`, label: `Angebot / Vorschlag` }
+          ],
+          correct: `auftrag`,
+          explainOk: `Richtig! Der Arzt hat dir eine Anweisung gegeben, und du erzählst sie weiter.`,
+          explainBad: `Achte auf „Der Arzt sagt“: Das ist ein Auftrag / eine Anweisung von einer anderen Person.`
+        },
+        {
+          id: `s2`,
+          sentence: `„Es ist kalt hier. Soll ich das Fenster zumachen?“`,
+          context: `Du sitzt mit Freunden im Zimmer und möchtest helfen.`,
+          options: [
+            { id: `auftrag`, label: `Auftrag / Anweisung von anderen` },
+            { id: `vorschlag`, label: `Angebot / Vorschlag` }
+          ],
+          correct: `vorschlag`,
+          explainOk: `Genau! Du fragst freundlich: „Möchtest du, dass ich das Fenster zumache?“ (Angebot).`,
+          explainBad: `Hier befiehlt dir niemand etwas — du machst ein freundliches Angebot.`
+        },
+        {
+          id: `s3`,
+          sentence: `„Wir haben Hunger. Sollen wir zusammen eine Pizza bestellen?“`,
+          context: `Du planst den Abend mit deiner Freundin.`,
+          options: [
+            { id: `auftrag`, label: `Auftrag / Anweisung von anderen` },
+            { id: `vorschlag`, label: `Angebot / Vorschlag` }
+          ],
+          correct: `vorschlag`,
+          explainOk: `Richtig! Mit „Sollen wir …?“ machst du einen gemeinsamen Vorschlag.`,
+          explainBad: `„Sollen wir …?“ ist ein typischer Vorschlag für eine gemeinsame Aktivität.`
+        },
+        {
+          id: `s4`,
+          sentence: `„Die Lehrerin hat gesagt, wir sollen den Text bis morgen lesen.“`,
+          context: `Du informierst deine Kurspartnerin über die Hausaufgabe.`,
+          options: [
+            { id: `auftrag`, label: `Auftrag / Anweisung von anderen` },
+            { id: `vorschlag`, label: `Angebot / Vorschlag` }
+          ],
+          correct: `auftrag`,
+          explainOk: `Stimmt! Das ist eine Aufgabe / Anweisung von der Lehrerin.`,
+          explainBad: `Die Lehrerin hat euch eine Aufgabe gegeben: Das ist ein Auftrag von einer anderen Person.`
+        }
+      ];
+
+      const MAIN_QUIZ = [
+        {
+          id: `q1`,
+          context: `Im Café (höflich bestellen)`,
+          sentence: `„Guten Tag! Ich ___ bitte einen Tee mit Zitrone.“`,
+          options: [
+            { id: `a`, label: `will` },
+            { id: `b`, label: `möchte` },
+            { id: `c`, label: `soll` }
+          ],
+          correct: `b`,
+          explainOk: `Perfekt! Im Café bestellt man höflich mit „möchte“: „Ich möchte bitte einen Tee.“`,
+          explainBad: `Im Café benutzt man einen höflichen Wunsch („möchte“). „will“ klingt zu direkt.`
+        },
+        {
+          id: `q2`,
+          context: `Auf dem Bahnhof (Schild: Rauchen verboten)`,
+          sentence: `„Entschuldigung, hier ___ Sie nicht rauchen.“`,
+          options: [
+            { id: `a`, label: `müssen` },
+            { id: `b`, label: `dürfen` },
+            { id: `c`, label: `wollen` }
+          ],
+          correct: `b`,
+          explainOk: `Richtig! Ein Verbot drückt man mit „nicht dürfen“ aus.`,
+          explainBad: `Vorsicht! „nicht müssen“ bedeutet „keine Pflicht“. Ein Verbot heißt immer „nicht dürfen“.`
+        },
+        {
+          id: `q3`,
+          context: `Am Sonntagmorgen (Wochenende)`,
+          sentence: `„Hurra, heute ist Sonntag! Ich ___ heute nicht arbeiten.“`,
+          options: [
+            { id: `a`, label: `darf` },
+            { id: `b`, label: `kann` },
+            { id: `c`, label: `muss` }
+          ],
+          correct: `c`,
+          explainOk: `Genau! „Ich muss nicht arbeiten“ = Es gibt heute keine Pflicht zur Arbeit.`,
+          explainBad: `Am Sonntag hat man frei (keine Pflicht). Deshalb passt „muss“ („ich muss nicht arbeiten“).`
+        },
+        {
+          id: `q4`,
+          context: `Nach dem Arztbesuch`,
+          sentence: `„Die Ärztin sagt, du ___ viel schlafen und keinen Sport machen.“`,
+          options: [
+            { id: `a`, label: `sollst` },
+            { id: `b`, label: `darfst` },
+            { id: `c`, label: `willst` }
+          ],
+          correct: `a`,
+          explainOk: `Richtig! Wenn man den Auftrag oder Rat der Ärztin weitergibt, benutzt man „sollen“ (du sollst).`,
+          explainBad: `Die Ärztin hat eine Anweisung gegeben — bei „du“ heißt die Form „sollst“.`
+        },
+        {
+          id: `q5`,
+          context: `Im Deutschkurs (Fähigkeit)`,
+          sentence: `„Mein Bruder ___ schon sehr gut Deutsch sprechen.“`,
+          options: [
+            { id: `a`, label: `darf` },
+            { id: `b`, label: `kann` },
+            { id: `c`, label: `muss` }
+          ],
+          correct: `b`,
+          explainOk: `Stimmt! Eine Sprache sprechen ist eine gelernte Fähigkeit: „er kann“.`,
+          explainBad: `Eine Sprache zu sprechen ist etwas Gelerntes — dafür benutzt man „können“ („kann“).`
+        },
+        {
+          id: `q6`,
+          context: `Hilfsbereitschaft bei einer Freundin`,
+          sentence: `„Die Tasche ist sehr schwer! ___ ich dir helfen?“`,
+          options: [
+            { id: `a`, label: `Soll` },
+            { id: `b`, label: `Muss` },
+            { id: `c`, label: `Will` }
+          ],
+          correct: `a`,
+          explainOk: `Super! „Soll ich dir helfen?“ ist ein freundliches Angebot (= Möchtest du, dass ich dir helfe?).`,
+          explainBad: `Für ein Hilfsangebot in der Frage benutzt man „Soll ich …?“.`
+        },
+        {
+          id: `q7`,
+          context: `In der Bibliothek (Hausordnung)`,
+          sentence: `„Wenn du ein Buch ausleihst, ___ du deinen Ausweis zeigen.“`,
+          options: [
+            { id: `a`, label: `musst` },
+            { id: `b`, label: `möchtest` },
+            { id: `c`, label: `kannst` }
+          ],
+          correct: `a`,
+          explainOk: `Richtig! Ohne Ausweis geht es nicht — es ist eine Pflicht („du musst“).`,
+          explainBad: `Das ist eine notwendige Regel (keine Alternative). Bei „du“ heißt es „musst“.`
+        },
+        {
+          id: `q8`,
+          context: `Urlaubsplan für das nächste Jahr`,
+          sentence: `„Wir ___ im nächsten Sommer eine Reise nach Hamburg machen.“`,
+          options: [
+            { id: `a`, label: `dürfen` },
+            { id: `b`, label: `wollen` },
+            { id: `c`, label: `müssen` }
+          ],
+          correct: `b`,
+          explainOk: `Genau! „Wir wollen … machen“ drückt unseren eigenen Plan und Wunsch aus.`,
+          explainBad: `Eine Urlaubsreise ist ein eigener Plan — dafür passt „wollen“ („wir wollen“).`
+        }
+      ];
+
+      let appState = {
+        selectedPerson: `ich`,
+        selectedVerb: `muessen`,
+        showRules: true,
+        koennenAnswers: {},
+        sollenAnswers: {},
+        quizAnswers: {}
+      };
+
+      async function saveAppState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (e) {
+            /* ignore storage errors gracefully */
+          }
+        }
+      }
+
+      function updateTableSelection() {
+        const table = document.getElementById(`conj-table`);
+        if (!table) return;
+
+        if (appState.showRules) {
+          table.classList.add(`show-rules`);
+        } else {
+          table.classList.remove(`show-rules`);
+        }
+
+        const rulesBtn = document.getElementById(`toggle-rules-btn`);
+        if (rulesBtn) {
+          rulesBtn.setAttribute(`aria-pressed`, appState.showRules ? `true` : `false`);
+          rulesBtn.classList.toggle(`btn-active`, appState.showRules);
+        }
+
+        const colBtns = table.querySelectorAll(`.verb-col-btn`);
+        colBtns.forEach(function (btn) {
+          btn.classList.toggle(`is-col-active`, btn.dataset.verb === appState.selectedVerb);
+        });
+
+        const rows = table.querySelectorAll(`tbody tr`);
+        rows.forEach(function (row) {
+          row.classList.toggle(`is-row-active`, row.dataset.person === appState.selectedPerson);
+        });
+
+        const cellBtns = table.querySelectorAll(`.cell-btn`);
+        cellBtns.forEach(function (btn) {
+          const isMatch = btn.dataset.person === appState.selectedPerson && btn.dataset.verb === appState.selectedVerb;
+          btn.classList.toggle(`is-cell-selected`, isMatch);
+        });
+
+        const verbInfo = VERB_DATA[appState.selectedVerb];
+        if (!verbInfo) return;
+        const formInfo = verbInfo.forms[appState.selectedPerson];
+        if (!formInfo) return;
+
+        const titleEl = document.getElementById(`bracket-title`);
+        const sentEl = document.getElementById(`bracket-sentence`);
+        const p1El = document.getElementById(`slot-p1`);
+        const p2El = document.getElementById(`slot-p2`);
+        const midEl = document.getElementById(`slot-mid`);
+        const endEl = document.getElementById(`slot-end`);
+        const noteEl = document.getElementById(`bracket-note`);
+
+        if (titleEl) titleEl.textContent = `${verbInfo.infinitiv} — ${verbInfo.meaningLabel}`;
+        if (sentEl) {
+          sentEl.innerHTML = `${formInfo.p1} <span class="hl-verb">${formInfo.p2}</span> ${formInfo.mid} <span class="hl-inf">${formInfo.end}</span>.`;
+        }
+        if (p1El) p1El.textContent = formInfo.p1;
+        if (p2El) p2El.textContent = formInfo.p2;
+        if (midEl) midEl.textContent = formInfo.mid;
+        if (endEl) endEl.textContent = formInfo.end;
+        if (noteEl) {
+          const isSingular = appState.selectedPerson === `ich` || appState.selectedPerson === `du` || appState.selectedPerson === `er`;
+          noteEl.textContent = isSingular ? verbInfo.noteVowel : verbInfo.notePlain;
+        }
+      }
+
+      function renderQuestionList(containerId, questions, stateBucket, scoreElId, isMainQuiz) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = ``;
+
+        questions.forEach(function (q, index) {
+          const row = document.createElement(`div`);
+          row.className = `trainer-row`;
+
+          const ctx = document.createElement(`p`);
+          ctx.className = `trainer-context`;
+          ctx.textContent = `${index + 1}. ${q.context}`;
+          row.appendChild(ctx);
+
+          const sent = document.createElement(`p`);
+          sent.className = `trainer-sentence`;
+          sent.textContent = q.sentence;
+          row.appendChild(sent);
+
+          const choiceRow = document.createElement(`div`);
+          choiceRow.className = `choice-row`;
+
+          const chosen = stateBucket[q.id];
+
+          q.options.forEach(function (opt) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `choice-btn`;
+            btn.textContent = opt.label;
+            btn.setAttribute(`aria-pressed`, chosen === opt.id ? `true` : `false`);
+
+            if (chosen === opt.id) {
+              btn.classList.add(chosen === q.correct ? `is-correct` : `is-wrong`);
+            }
+
+            btn.addEventListener(`click`, function () {
+              stateBucket[q.id] = opt.id;
+              renderQuestionList(containerId, questions, stateBucket, scoreElId, isMainQuiz);
+              saveAppState();
+            });
+            choiceRow.appendChild(btn);
+          });
+
+          row.appendChild(choiceRow);
+
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-msg`;
+          if (chosen) {
+            const isOk = chosen === q.correct;
+            fb.classList.add(`is-visible`, isOk ? `is-ok` : `is-bad`);
+            fb.textContent = isOk ? q.explainOk : q.explainBad;
+          }
+          row.appendChild(fb);
+
+          container.appendChild(row);
+        });
+
+        let correctCount = 0;
+        questions.forEach(function (q) {
+          if (stateBucket[q.id] === q.correct) {
+            correctCount += 1;
+          }
+        });
+
+        if (scoreElId) {
+          const scoreEl = document.getElementById(scoreElId);
+          if (scoreEl) {
+            scoreEl.textContent = `${correctCount} / ${questions.length} gelöst`;
+            scoreEl.classList.toggle(`tag-sage`, correctCount === questions.length);
+          }
+        }
+
+        if (isMainQuiz) {
+          const labelEl = document.getElementById(`quiz-progress-label`);
+          const fillEl = document.getElementById(`quiz-progress-fill`);
+          if (labelEl) {
+            labelEl.textContent = `Fortschritt: ${correctCount} von ${questions.length} richtig gelöst`;
+          }
+          if (fillEl) {
+            const pct = Math.round((correctCount / questions.length) * 100);
+            fillEl.style.width = `${pct}%`;
+          }
+        }
+      }
+
+      function renderAllTrainers() {
+        renderQuestionList(`koennen-items`, KOENNEN_QUESTIONS, appState.koennenAnswers, `koennen-score`, false);
+        renderQuestionList(`sollen-items`, SOLLEN_QUESTIONS, appState.sollenAnswers, `sollen-score`, false);
+        renderQuestionList(`main-quiz-items`, MAIN_QUIZ, appState.quizAnswers, null, true);
+      }
+
+      function bindTableEvents() {
+        const table = document.getElementById(`conj-table`);
+        if (table) {
+          table.querySelectorAll(`.cell-btn`).forEach(function (btn) {
+            btn.addEventListener(`click`, function () {
+              appState.selectedPerson = btn.dataset.person;
+              appState.selectedVerb = btn.dataset.verb;
+              updateTableSelection();
+              saveAppState();
+            });
+          });
+
+          table.querySelectorAll(`.verb-col-btn`).forEach(function (btn) {
+            btn.addEventListener(`click`, function () {
+              appState.selectedVerb = btn.dataset.verb;
+              updateTableSelection();
+              saveAppState();
+            });
+          });
+
+          table.querySelectorAll(`.person-row-btn`).forEach(function (btn) {
+            btn.addEventListener(`click`, function () {
+              appState.selectedPerson = btn.dataset.person;
+              updateTableSelection();
+              saveAppState();
+            });
+          });
+        }
+
+        const rulesBtn = document.getElementById(`toggle-rules-btn`);
+        if (rulesBtn) {
+          rulesBtn.addEventListener(`click`, function () {
+            appState.showRules = !appState.showRules;
+            updateTableSelection();
+            saveAppState();
+          });
+        }
+
+        const resetBtn = document.getElementById(`reset-all-btn`);
+        if (resetBtn) {
+          resetBtn.addEventListener(`click`, function () {
+            if (resetBtn.dataset.armed !== `true`) {
+              resetBtn.dataset.armed = `true`;
+              const span = resetBtn.querySelector(`span`);
+              if (span) span.textContent = `Nochmals klicken zum Zurücksetzen`;
+              return;
+            }
+            resetBtn.dataset.armed = `false`;
+            const span = resetBtn.querySelector(`span`);
+            if (span) span.textContent = `Alle Übungen zurücksetzen`;
+            appState.koennenAnswers = {};
+            appState.sollenAnswers = {};
+            appState.quizAnswers = {};
+            renderAllTrainers();
+            saveAppState();
+          });
+        }
+      }
+
+      async function initApp() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          try {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === `object`) {
+              if (saved.selectedPerson && VERB_DATA.muessen.forms[saved.selectedPerson]) {
+                appState.selectedPerson = saved.selectedPerson;
+              }
+              if (saved.selectedVerb && VERB_DATA[saved.selectedVerb]) {
+                appState.selectedVerb = saved.selectedVerb;
+              }
+              if (typeof saved.showRules === `boolean`) {
+                appState.showRules = saved.showRules;
+              }
+              if (saved.koennenAnswers && typeof saved.koennenAnswers === `object`) {
+                appState.koennenAnswers = saved.koennenAnswers;
+              }
+              if (saved.sollenAnswers && typeof saved.sollenAnswers === `object`) {
+                appState.sollenAnswers = saved.sollenAnswers;
+              }
+              if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+                appState.quizAnswers = saved.quizAnswers;
+              }
+            }
+          } catch (e) {
+            /* use default state */
+          }
+        }
+
+        bindTableEvents();
+        updateTableSelection();
+        renderAllTrainers();
+
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    })();
+  </script>
+</body>
+</html>
