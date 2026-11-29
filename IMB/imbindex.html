@@ -47,6 +47,73 @@
             font-weight: 600;
         }
 
+        /* Dropdown Grammatik */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            text-decoration: none;
+            color: #1565c0;
+            font-size: 0.9rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .dropdown-toggle:hover,
+        .dropdown-toggle.open {
+            background-color: #bbdefb;
+        }
+
+        .dropdown-toggle.active {
+            background-color: #90caf9;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+
+        .dropdown-toggle::after {
+            content: '▾';
+            font-size: 0.75rem;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            min-width: 150px;
+            z-index: 100;
+            flex-direction: column;
+        }
+
+        .dropdown-menu.open {
+            display: flex;
+        }
+
+        .dropdown-menu a {
+            border-radius: 0;
+            padding: 0.4rem 0.8rem;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:first-child {
+            border-radius: 4px 4px 0 0;
+        }
+
+        .dropdown-menu a:last-child {
+            border-radius: 0 0 4px 4px;
+        }
+
         iframe {
             flex: 1;
             width: 100%;
@@ -58,7 +125,14 @@
     <nav>
         <a href="imb.html" target="content-frame" class="active">IMB</a>
         <a href="DTZ.html" target="content-frame">DTZ</a>
-        <a href="modalverben.html" target="content-frame">Modalverben</a>
+
+        <div class="dropdown" id="dropdown-grammatik">
+            <span class="dropdown-toggle" id="grammatik-toggle">Grammatik</span>
+            <div class="dropdown-menu" id="grammatik-menu">
+                <a href="modalverben.html" target="content-frame">Modalverben</a>
+                <a href="perfekt.html" target="content-frame">Perfekt</a>
+            </div>
+        </div>
     </nav>
 
     <iframe name="content-frame" src="imb.html" title="Inhalt"></iframe>
@@ -70,7 +144,33 @@
             link.addEventListener('click', () => {
                 links.forEach(l => l.classList.remove('active'));
                 link.classList.add('active');
+                // Grammatik-Toggle als aktiv markieren, wenn Unterseite gewählt
+                const toggle = document.getElementById('grammatik-toggle');
+                if (link.closest('#dropdown-grammatik')) {
+                    toggle.classList.add('active');
+                } else {
+                    toggle.classList.remove('active');
+                }
+                // Dropdown schließen nach Auswahl
+                menu.classList.remove('open');
+                toggle.classList.remove('open');
             });
+        });
+
+        // Dropdown Grammatik öffnen / schließen
+        const toggle = document.getElementById('grammatik-toggle');
+        const menu = document.getElementById('grammatik-menu');
+
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('open');
+            toggle.classList.toggle('open');
+        });
+
+        // Klick außerhalb schließt das Dropdown
+        document.addEventListener('click', () => {
+            menu.classList.remove('open');
+            toggle.classList.remove('open');
         });
     </script>
 </body>
