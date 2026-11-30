@@ -1,0 +1,45 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: darkslategrey;
+    color: bisque;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;          /* kein Scrollen */
+}
+
+header {
+    line-height: 1.2;
+    text-align: center;     /* ← zentriert h1 UND h3 auf einmal */
+}
+
+header h1 {
+    margin: 0.3rem 0 0 0;
+    font-size: 1.2rem;
+}
+
+header h3 {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+#canvascontainer {
+    flex: 1;                   /* nimmt den ganzen Restplatz */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;             /* wichtig für Flexbox */
+    margin-bottom: 24px;
+}
+
+#canvas {
+    background-color: lightgrey;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #d1d1d1;
+            padding: 0.45rem 1rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222222;
+            font-size: 0.9rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        nav a:hover {
+            background-color: #e8e8e8;
+            color: #000000;
+        }
+
+        nav a.active {
+            background-color: #333333;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            text-decoration: none;
+            color: #222222;
+            font-size: 0.9rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .dropdown-toggle:hover,
+        .dropdown-toggle.open {
+            background-color: #e8e8e8;
+            color: #000000;
+        }
+
+        .dropdown-toggle.active {
+            background-color: #333333;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .dropdown-toggle::after {
+            content: '▾';
+            font-size: 0.75rem;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            background: #ffffff;
+            border: 1px solid #d1d1d1;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            min-width: 150px;
+            z-index: 100;
+            flex-direction: column;
+        }
+
+        .dropdown-menu.open {
+            display: flex;
+        }
+
+        .dropdown-menu a {
+            border-radius: 0;
+            padding: 0.4rem 0.8rem;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:first-child {
+            border-radius: 4px 4px 0 0;
+        }
+
+        .dropdown-menu a:last-child {
+            border-radius: 0 0 4px 4px;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="Bierzaehler/counter.html" target="content-frame" class="active">Bierzähler</a>
+        <a href="Zufallszahlen/zufallszahlen.html" target="content-frame">Zufallszahlen</a>
+         <a href="Todo/todo.html" target="content-frame">Todo</a>
+
+        <div class="dropdown" id="dropdown-grammatik">
+            <span class="dropdown-toggle" id="grammatik-toggle">Test</span>
+            <div class="dropdown-menu" id="grammatik-menu">
+                <a href="Snake/ snake.html" target="content-frame">Snake</a>
+                
+            </div>
+        </div>
+    </nav>
+
+    <iframe name="content-frame" src="Bierzaehler/counter.html" title="Inhalt"></iframe>
+
+    <script>
+        // Aktiven Navigationslink hervorheben
+        const links = document.querySelectorAll('nav a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                // Grammatik-Toggle als aktiv markieren, wenn Unterseite gewählt
+                const toggle = document.getElementById('grammatik-toggle');
+                if (link.closest('#dropdown-grammatik')) {
+                    toggle.classList.add('active');
+                } else {
+                    toggle.classList.remove('active');
+                }
+                // Dropdown schließen nach Auswahl
+                menu.classList.remove('open');
+                toggle.classList.remove('open');
+            });
+        });
+
+        // Dropdown Grammatik öffnen / schließen
+        const toggle = document.getElementById('grammatik-toggle');
+        const menu = document.getElementById('grammatik-menu');
+
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('open');
+            toggle.classList.toggle('open');
+        });
+
+        // Klick außerhalb schließt das Dropdown
+        document.addEventListener('click', () => {
+            menu.classList.remove('open');
+            toggle.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
