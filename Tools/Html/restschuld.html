@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilgungsrechner (2,65 % p.a.)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1a202c;
+      font-size: 1.4rem;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 0.75rem;
+    }
+
+    .info-badge {
+      display: inline-block;
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3182ce;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: #3182ce;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #2b6cb0;
+    }
+
+    .output-box {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: #f7fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 1rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .output-box.success {
+      display: block;
+      background-color: #f0fff4;
+      border-color: #9ae6b4;
+      color: #22543d;
+    }
+
+    .output-box.error {
+      display: block;
+      background-color: #fff5f5;
+      border-color: #feb2b2;
+      color: #822727;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Restlaufzeit-Rechner</h2>
+    <div class="info-badge">Fester Zinssatz: 2,65 % p. a.</div>
+
+    <div class="form-group">
+      <label for="restschuld">Aktuelle Restschuld (€)</label>
+      <input type="number" id="restschuld" placeholder="z. B. 100000" min="0" step="100" value="100000">
+    </div>
+
+    <div class="form-group">
+      <label for="rate">Monatliche Gesamtrate (€)</label>
+      <input type="number" id="rate" placeholder="z. B. 600" min="1" step="10" value="600">
+    </div>
+
+    <button onclick="starteBerechnung()">Laufzeit berechnen</button>
+
+    <div id="ergebnis" class="output-box"></div>
+  </div>
+
+  <script>
+    function berechneLaufzeitInMonaten(restschuld, monatlicheRate) {
+      const jahresZinssatz = 0.0265;
+      const monatsZinssatz = jahresZinssatz / 12;
+
+      if (restschuld <= 0) {
+        return 0;
+      }
+
+      const ersteMonatsZinsen = restschuld * monatsZinssatz;
+
+      if (monatlicheRate <= ersteMonatsZinsen) {
+        throw new Error(
+          `Die Rate (${monatlicheRate.toFixed(2)} €) muss höher sein als die monatlichen Zinsen (${ersteMonatsZinsen.toFixed(2)} €).`
+        );
+      }
+
+      const zaehler = Math.log(1 - (ersteMonatsZinsen / monatlicheRate));
+      const nenner = Math.log(1 + monatsZinssatz);
+      const monateExakt = -(zaehler / nenner);
+
+      return Math.ceil(monateExakt);
+    }
+
+    function starteBerechnung() {
+      const restschuldInput = parseFloat(document.getElementById('restschuld').value);
+      const rateInput = parseFloat(document.getElementById('rate').value);
+      const ergebnisBox = document.getElementById('ergebnis');
+
+      // Zurücksetzen der CSS-Klassen
+      ergebnisBox.className = 'output-box';
+
+      // Validierung der Eingaben
+      if (isNaN(restschuldInput) || isNaN(rateInput) || restschuldInput < 0 || rateInput <= 0) {
+        ergebnisBox.textContent = 'Bitte geben Sie gültige positive Zahlen für Restschuld und Rate ein.';
+        ergebnisBox.classList.add('error');
+        return;
+      }
+
+      try {
+        const monate = berechneLaufzeitInMonaten(restschuldInput, rateInput);
+        const jahre = Math.floor(monate / 12);
+        const restMonate = monate % 12;
+
+        ergebnisBox.innerHTML = `
+          <strong>Ergebnis:</strong><br>
+          Die Restschuld ist nach <strong>${monate} Monaten</strong> abbezahlt.<br>
+          <small>(Das entspricht ${jahre} Jahren und ${restMonate} Monaten)</small>
+        `;
+        ergebnisBox.classList.add('success');
+      } catch (error) {
+        ergebnisBox.textContent = error.message;
+        ergebnisBox.classList.add('error');
+      }
+    }
+  </script>
+
+</body>
+</html>
